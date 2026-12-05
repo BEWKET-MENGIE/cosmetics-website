@@ -1,11 +1,13 @@
 // prisma/seed.ts
 import 'dotenv/config';
-import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client';
 import { ARTICLES } from '../src/data/articles';
 import { SHOP_CATEGORIES } from '../src/data/categories';
 
-const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL ?? 'file:./dev.db' });
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) throw new Error('DATABASE_URL must be set before seeding.');
+const adapter = new PrismaPg({ connectionString, max: 1 });
 const prisma = new PrismaClient({ adapter });
 
 const FREE_SHIPPING_THRESHOLD = 5000; // keep in sync with src/lib/constants.ts
@@ -27,6 +29,7 @@ interface SeedProduct {
   name: string;
   /** Category slug from src/data/categories.ts */
   category: string;
+  image: string;
   description: string;
   price: number; // ETB
   rating: number;
@@ -37,11 +40,11 @@ interface SeedProduct {
   featured?: boolean;
 }
 
-// Image n = /images/shop/product-n.jpg, in this order
 const PRODUCTS: SeedProduct[] = [
   {
     name: 'Rose Elixir Facial Serum',
     category: 'skincare',
+    image: '/images/category/skincare.jpg',
     description: 'A lightweight serum with rose extract that leaves skin feeling soft, hydrated and fresh.',
     price: 2400,
     rating: 4.9,
@@ -53,6 +56,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Botanical Velvet Lip Butter',
     category: 'lip-care',
+    image: '/images/shop/product-2.jpg',
     description: 'A creamy lip butter with plant oils for soft, comfortable lips all day.',
     price: 1200,
     rating: 4.8,
@@ -64,6 +68,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Hydrating Radiance Cream',
     category: 'skincare',
+    image: '/images/categories/skincare.jpg',
     description: 'A rich daily moisturizer that helps skin feel plump, smooth and comfortable.',
     price: 2800,
     rating: 5,
@@ -74,6 +79,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Argan Radiance Oil',
     category: 'oils',
+    image: '/images/categories/oils.jpg',
     description: 'A cold-pressed argan oil that adds a soft, healthy-looking glow to face and hair.',
     price: 2600,
     rating: 4.9,
@@ -85,6 +91,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Gentle Botanical Cleanser',
     category: 'skincare',
+    image: '/images/shop/product-1.jpg',
     description: 'A mild gel cleanser that removes the day without leaving skin feeling tight.',
     price: 1500,
     rating: 4.7,
@@ -96,6 +103,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Honey Sugar Lip Scrub',
     category: 'lip-care',
+    image: '/images/journal/article-1.jpg',
     description: 'A gentle scrub that buffs away dry flakes and leaves lips smooth.',
     price: 900,
     rating: 4.7,
@@ -106,6 +114,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Petal Glow Blush',
     category: 'makeup',
+    image: '/images/shop/product-12.jpg',
     description: 'A buildable cream blush with a natural, dewy flush of color.',
     price: 1600,
     rating: 4.8,
@@ -117,6 +126,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Rosehip Seed Face Oil',
     category: 'oils',
+    image: '/images/journal/article-3.jpg',
     description: 'A light, fast-absorbing facial oil pressed from rosehip seeds.',
     price: 2200,
     rating: 4.7,
@@ -127,6 +137,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Overnight Renewal Mask',
     category: 'skincare',
+    image: '/images/journal/article-4.jpg',
     description: 'A creamy sleeping mask that helps skin feel refreshed by morning.',
     price: 1900,
     rating: 4.6,
@@ -136,6 +147,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Tinted Rose Lip Balm',
     category: 'lip-care',
+    image: '/images/news/article-1.jpg',
     description: 'A sheer tinted balm that adds a touch of rose color and moisture.',
     price: 1100,
     rating: 4.6,
@@ -146,6 +158,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Silk Skin Concealer',
     category: 'makeup',
+    image: '/images/testimonials/client-1.jpg',
     description: 'A lightweight concealer that blends easily for a smooth, natural finish.',
     price: 1700,
     rating: 4.5,
@@ -155,6 +168,7 @@ const PRODUCTS: SeedProduct[] = [
   {
     name: 'Volume Botanical Mascara',
     category: 'makeup',
+    image: '/images/shop/mascara.svg',
     description: 'A flexible-wand mascara that adds length and volume without clumping.',
     price: 1400,
     rating: 4.4,
@@ -322,6 +336,10 @@ const MESSAGES = [
 
 // -------------------------------------------------------------------- main
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Refusing to seed demo content in production.');
+  }
+
   console.log('Clearing old data...');
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
@@ -350,7 +368,7 @@ async function main() {
 
   console.log('Creating products...');
   const productsByName = new Map<string, { id: string; name: string; price: number; image: string }>();
-  for (const [index, product] of PRODUCTS.entries()) {
+  for (const product of PRODUCTS) {
     const categoryId = categoryIds.get(product.category);
     if (!categoryId) throw new Error(`Unknown category slug: ${product.category}`);
 
@@ -359,7 +377,7 @@ async function main() {
         slug: slugify(product.name),
         name: product.name,
         description: product.description,
-        image: `/images/shop/product-${index + 1}.jpg`,
+        image: product.image,
         price: product.price,
         rating: product.rating,
         reviewsCount: product.reviewsCount,
