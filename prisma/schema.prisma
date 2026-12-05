@@ -48,12 +48,19 @@ model Order {
   /// pending | paid | shipped | delivered | cancelled
   status                    String   @default("pending")
   /// cod | telebirr | cbe | chapa
+  id                        String         @id @default(cuid())
+  /// Number shown to the customer, e.g. LUM-1001
+  number                    String         @unique
+  /// pending | paid | shipped | delivered | cancelled
+  status                    String         @default("pending")
+  /// cod | transfer | chapa
   paymentMethod             String
   paymentMethodLabel        String?
   paymentAccountName        String?
   paymentAccountNumber      String?
   paymentInstructions       String?
   paymentOptionId           String?
+  paymentOption             PaymentOption? @relation(fields: [paymentOptionId], references: [id], onDelete: SetNull)
   customerPaymentReference  String?
   paymentReceiptPath        String?
   paymentReceiptContentType String?
@@ -61,6 +68,9 @@ model Order {
   paymentStatus             String   @default("unpaid")
   /// Chapa tx_ref, filled in during Phase 4
   paymentRef                String?  @unique
+  paymentStatus             String         @default("unpaid")
+  /// Chapa tx_ref, filled in during Phase 4
+  paymentRef                String?        @unique
   subtotal                  Int
   shipping                  Int
   total                     Int
@@ -76,6 +86,11 @@ model Order {
   userId        String?
   user          User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
   paymentOption PaymentOption? @relation(fields: [paymentOptionId], references: [id], onDelete: SetNull)
+  createdAt                 DateTime       @default(now())
+
+  // Linked registered user (optional to allow guest checkouts)
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   items OrderItem[]
 
@@ -96,6 +111,7 @@ model PaymentOption {
   updatedAt     DateTime @updatedAt
 
   orders Order[]
+  orders        Order[]
 }
 
 model OrderItem {
