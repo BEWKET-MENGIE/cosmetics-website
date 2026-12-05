@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 /* ==========================================
@@ -7,16 +6,32 @@
 ========================================== */
 
 /* ==========================================
-   1. TYPOGRAPHY
+1. TYPOGRAPHY & THEME
 ========================================== */
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-playfair, ui-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+@theme {
+  --animate-fade-up: fade-up 0.6s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 /* ==========================================
-   2. BRAND COLORS
+2. BRAND COLORS
 ========================================== */
 
 :root {
@@ -40,10 +55,12 @@
 }
 
 /* ==========================================
-   3. GLOBAL RESET
+3. GLOBAL RESET
 ========================================== */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -57,7 +74,7 @@ body {
   min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -88,7 +105,7 @@ img {
 }
 
 /* ==========================================
-   4. SELECTION
+4. SELECTION
 ========================================== */
 
 ::selection {
@@ -97,7 +114,7 @@ img {
 }
 
 /* ==========================================
-   5. ACCESSIBILITY
+5. ACCESSIBILITY
 ========================================== */
 
 :focus-visible {
@@ -106,27 +123,7 @@ img {
 }
 
 /* ==========================================
-   6. HERO FADE ANIMATION
-========================================== */
-
-@theme {
-  --animate-fade-up: fade-up 0.6s ease-out both;
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
-/* ==========================================
-   7. HERO MARQUEE
+6. HERO MARQUEE
 ========================================== */
 
 @keyframes hero-marquee {
@@ -156,7 +153,7 @@ img {
 }
 
 /* ==========================================
-   8. SMOOTH IMAGE TRANSITIONS
+7. SMOOTH IMAGE & CARD TRANSITIONS
 ========================================== */
 
 .hero-image {
@@ -164,10 +161,6 @@ img {
     opacity 1.2s ease-in-out,
     transform 8s ease-out;
 }
-
-/* ==========================================
-   9. PREMIUM CARD TRANSITIONS
-========================================== */
 
 .brand-card {
   transition:
@@ -182,12 +175,12 @@ img {
 }
 
 /* ==========================================
-   10. SCROLLBAR
+8. SCROLLBAR
 ========================================== */
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #B99A65 #F8F2E9;
+  scrollbar-color: var(--color-brand-gold) var(--color-brand-cream);
 }
 
 ::-webkit-scrollbar {
@@ -196,20 +189,20 @@ img {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8F2E9;
+  background: var(--color-brand-cream);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #B99A65;
+  background: var(--color-brand-gold);
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #18352B;
+  background: var(--color-brand-secondary);
 }
 
 /* ==========================================
-   11. REDUCED MOTION
+9. REDUCED MOTION
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -234,7 +227,7 @@ img {
 }
 
 /* ==========================================
-   12. RESPONSIVE TYPOGRAPHY
+10. RESPONSIVE ADJUSTMENTS
 ========================================== */
 
 @media (max-width: 640px) {
