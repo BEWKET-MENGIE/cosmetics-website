@@ -1,29 +1,36 @@
 export function getDatabaseUrl(value: string | undefined): string {
-  const connectionString = value?.trim();
-  if (!connectionString) {
+  if (!value?.trim()) {
     throw new Error(
-      'DATABASE_URL is not set. Copy .env.example to .env and replace its PostgreSQL connection placeholders.',
+      'DATABASE_URL is missing. Copy .env.example to .env and replace every PostgreSQL placeholder.',
     );
   }
 
   let url: URL;
   try {
-    url = new URL(connectionString);
+    url = new URL(value);
   } catch {
     throw new Error('DATABASE_URL must be a valid PostgreSQL connection URL.');
   }
 
-  if (!['postgres:', 'postgresql:'].includes(url.protocol) || !url.hostname || url.pathname.length < 2) {
-    throw new Error('DATABASE_URL must be a valid PostgreSQL connection URL with a host and database.');
-  }
-  if (!url.username || !url.password) {
-    throw new Error('DATABASE_URL must include the PostgreSQL username and password.');
-  }
-  if ([url.username, url.password, url.hostname, url.pathname.slice(1)].some((part) =>
-    ['USER', 'PASSWORD', 'HOST', 'DATABASE'].includes(part),
-  )) {
-    throw new Error('Replace the PostgreSQL placeholders in DATABASE_URL with your database credentials and name.');
+  if (url.protocol !== 'postgresql:' && url.protocol !== 'postgresql+pg:' && url.protocol !== 'postgres:' && url.protocol !== 'postgres+pg:') {
+    throw new Error('DATABASE_URL must be a valid PostgreSQL connection URL.');
   }
 
-  return connectionString;
+  const username = url.username;
+  const password = url.password;
+  if (!username || !password || !url.hostname || url.pathname === '/' || !url.pathname.slice(1)) {
+    throw new Error('DATABASE_URL must include a username and password plus a PostgreSQL host and database name.');
+  }
+
+  const placeholderPattern = /^(?:user|password|host|database)$/i;
+  if (
+    placeholderPattern.test(decodeURIComponent(username)) ||
+    placeholderPattern.test(decodeURIComponent(password)) ||
+    placeholderPattern.test(decodeURIComponent(url.hostname)) ||
+    placeholderPattern.test(decodeURIComponent(url.pathname.slice(1)))
+  ) {
+    throw new Error('Replace the PostgreSQL placeholders in DATABASE_URL before starting the app.');
+  }
+
+  return value;
 }
