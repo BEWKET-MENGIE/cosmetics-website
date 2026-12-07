@@ -44,6 +44,10 @@ export function filterAndSortProducts(
     case 'rating':
       return result.sort((a, b) => b.rating - a.rating);
     default:
-      return result; 
+      return result.sort(
+        (a, b) =>
+          Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)) ||
+          Number(Boolean(b.isBestSeller)) - Number(Boolean(a.isBestSeller)),
+      );
   }
 }

@@ -43,7 +43,7 @@ export async function getProducts(): Promise<Product[]> {
   const rows = await db.product.findMany({
     where: { isActive: true },
     include: { category: { select: { label: true } } },
-    orderBy: [{ featured: 'desc' }, { isBestSeller: 'desc' }, { name: 'asc' }],
+    orderBy: [{ isNew: 'desc' }, { featured: 'desc' }, { isBestSeller: 'desc' }, { name: 'asc' }],
   });
   return rows.map(toProduct);
 }

@@ -10,9 +10,9 @@ import { useWishlist } from '@/context/WishlistContext';
 import { SITE } from '@/lib/site';
 
 const SHOP_MENU = [
-  { href: '/shop', label: 'Shop All' },
-  { href: '/category', label: 'Categories' },
-  { href: '/features', label: 'Featured Products' },
+  { href: '/shop', label: 'Shop All', description: 'Browse the complete collection' },
+  { href: '/category', label: 'Categories', description: 'Explore skincare categories' },
+  { href: '/features', label: 'Featured Products', description: 'View customer favorites' },
 ];
 
 const LINK_BASE =
@@ -127,9 +127,9 @@ export const Navbar: React.FC = () => {
     // Sticky only on large screens: the stacked 3-row layout is too tall to pin on phones
     <header className="relative z-40 border-b border-white/10 bg-neutral-950/95 text-neutral-100 backdrop-blur-md lg:sticky lg:top-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col divide-y divide-white/10 lg:h-20 lg:flex-row lg:items-center lg:gap-8 lg:divide-y-0">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center lg:h-20 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-8">
           {/* Row 1: brand */}
-          <div className="flex items-center justify-between py-4 lg:justify-start lg:gap-4 lg:py-0">
+          <div className="col-start-1 row-start-1 flex items-center py-3 lg:justify-start lg:gap-4 lg:py-0">
             <Link href="/" className="group flex items-center gap-3">
               <span
                 aria-hidden="true"
@@ -149,14 +149,23 @@ export const Navbar: React.FC = () => {
           {/* Row 2: links */}
           <nav
             aria-label="Primary"
-            className="flex items-center justify-between py-4 lg:flex-1 lg:justify-center lg:gap-10 lg:py-0"
+            className="col-span-2 col-start-1 row-start-2 flex items-center justify-start gap-6 overflow-x-auto border-t border-white/10 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:flex-1 lg:justify-center lg:overflow-visible lg:border-0 lg:py-0"
           >
             <NavLinkItem href="/" active={pathname === '/'}>
               Home
             </NavLinkItem>
 
             {/* Shop: the link goes to /shop, the chevron opens the dropdown */}
-            <div ref={shopRef} className="relative flex items-center gap-0.5">
+            <div
+              ref={shopRef}
+              className="relative flex items-center gap-0.5"
+              onMouseEnter={() => {
+                if (window.matchMedia('(hover: hover)').matches) setIsShopOpen(true);
+              }}
+              onMouseLeave={() => {
+                if (window.matchMedia('(hover: hover)').matches) setIsShopOpen(false);
+              }}
+            >
               <NavLinkItem href="/shop" active={shopActive}>
                 Shop
               </NavLinkItem>
@@ -166,6 +175,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsShopOpen((open) => !open)}
                 aria-expanded={isShopOpen}
                 aria-controls="shop-menu"
+                aria-haspopup="menu"
                 aria-label="Toggle shop menu"
                 className="cursor-pointer rounded p-1 text-neutral-300 transition-colors hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-emerald-400"
               >
@@ -179,7 +189,7 @@ export const Navbar: React.FC = () => {
               {isShopOpen && (
                 <ul
                   id="shop-menu"
-                  className="absolute left-0 top-full z-50 mt-3 w-56 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 p-1.5 shadow-2xl"
+                  className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 rounded-2xl border border-white/10 bg-neutral-900 p-2 shadow-2xl"
                 >
                   {SHOP_MENU.map((item) => (
                     <li key={item.href}>
@@ -187,11 +197,12 @@ export const Navbar: React.FC = () => {
                         href={item.href}
                         onClick={() => setIsShopOpen(false)}
                         aria-current={isActive(item.href) ? 'page' : undefined}
-                        className={`block rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-white/10 hover:text-emerald-400 ${
+                        className={`block rounded-xl px-4 py-3 transition-colors hover:bg-emerald-500/10 hover:text-emerald-400 ${
                           isActive(item.href) ? 'text-emerald-400' : 'text-neutral-100'
                         }`}
                       >
-                        {item.label}
+                        <span className="block text-sm font-semibold">{item.label}</span>
+                        <span className="mt-0.5 block text-xs text-neutral-400">{item.description}</span>
                       </Link>
                     </li>
                   ))}
@@ -211,7 +222,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Row 3: actions */}
-          <div className="flex items-center justify-between py-3 lg:justify-end lg:gap-2 lg:py-0">
+          <div className="col-start-2 row-start-1 flex items-center justify-end gap-1 py-3 lg:col-start-3 lg:row-start-1 lg:gap-2 lg:py-0">
             <button
               ref={searchButtonRef}
               type="button"
@@ -221,7 +232,7 @@ export const Navbar: React.FC = () => {
               className={ICON_BUTTON}
             >
               <Search size={18} aria-hidden="true" />
-              <span>Search</span>
+              <span className="hidden sm:inline">Search</span>
             </button>
 
             <Link

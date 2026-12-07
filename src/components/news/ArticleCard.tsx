@@ -14,7 +14,7 @@ interface ArticleCardProps {
 
 export const ArticleCard: React.FC<ArticleCardProps> = ({ article }) => {
   return (
-    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 focus-within:ring-2 focus-within:ring-rose-500 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none">
+    <article className="uniform-card group relative flex h-[500px] w-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 focus-within:ring-2 focus-within:ring-emerald-500 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl motion-reduce:transform-none">
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         {/* Decorative: the title next to it already describes the article */}
         <Image
@@ -39,7 +39,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article }) => {
           </span>
         </div>
 
-        <h3 className="font-serif text-xl font-bold leading-snug text-slate-900 transition-colors group-hover:text-rose-600">
+        <h3 className="uniform-card-title font-serif text-xl font-bold leading-snug text-slate-900 transition-colors group-hover:text-emerald-600">
           {/* The ::after layer makes the whole card clickable with a single link */}
           <Link
             href={`/news/${article.slug}`}

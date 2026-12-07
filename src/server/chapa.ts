@@ -41,6 +41,7 @@ export interface InitializeParams {
   returnUrl: string;
   title: string;
   description: string;
+  paymentOption?: import('@/lib/orders').OnlinePaymentMethod;
 }
 
 /** Returns the page the customer should be sent to in order to pay. */
@@ -62,6 +63,7 @@ export async function initializePayment(params: InitializeParams): Promise<strin
       tx_ref: params.txRef,
       return_url: params.returnUrl,
       customization: { title: params.title, description: params.description },
+      ...(params.paymentOption ? { payment_options: params.paymentOption } : {}),
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });

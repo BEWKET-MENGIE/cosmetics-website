@@ -32,7 +32,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     headingStart: 'Illuminate Your',
     headingAccent: 'Natural Radiance',
     description:
-      'Experience skincare elixirs crafted with pure cold-pressed botanicals that nourish the skin barrier and restore natural elasticity.',
+      'Discover thoughtful skincare essentials for a simple, feel-good daily routine.',
     image: '/images/hero/hero-banner.jpg',
     imagePosition: '70% center',
     featuredProduct: 'Rose Elixir Serum',

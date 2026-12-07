@@ -8,7 +8,6 @@ import { WishlistProvider } from '@/context/WishlistContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CartDrawer } from '@/components/cart/CartDrawer';
-import { LeftCategorySidebar } from '@/components/common/LeftCategorySidebar';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { SITE_URL } from '@/lib/site';
 
@@ -50,7 +49,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
 
-        <LanguageProvider>
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <LanguageProvider>
           <CartProvider>
             <WishlistProvider>
               {/* The Navbar reads the current path, so it sits in Suspense. The fallback matches its look. */}
@@ -59,8 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               >
                 <Navbar />
               </Suspense>
-
-              <LeftCategorySidebar />
 
               <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
                 {children}
@@ -73,7 +71,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Suspense>
             </WishlistProvider>
           </CartProvider>
-        </LanguageProvider>
+          </LanguageProvider>
+        </Suspense>
       </body>
     </html>
   );

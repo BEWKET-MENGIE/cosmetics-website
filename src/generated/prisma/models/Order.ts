@@ -43,6 +43,14 @@ export type OrderMinAggregateOutputType = {
   number: string | null
   status: string | null
   paymentMethod: string | null
+  paymentMethodLabel: string | null
+  paymentAccountName: string | null
+  paymentAccountNumber: string | null
+  paymentInstructions: string | null
+  paymentOptionId: string | null
+  customerPaymentReference: string | null
+  paymentReceiptPath: string | null
+  paymentReceiptContentType: string | null
   paymentStatus: string | null
   paymentRef: string | null
   subtotal: number | null
@@ -63,6 +71,14 @@ export type OrderMaxAggregateOutputType = {
   number: string | null
   status: string | null
   paymentMethod: string | null
+  paymentMethodLabel: string | null
+  paymentAccountName: string | null
+  paymentAccountNumber: string | null
+  paymentInstructions: string | null
+  paymentOptionId: string | null
+  customerPaymentReference: string | null
+  paymentReceiptPath: string | null
+  paymentReceiptContentType: string | null
   paymentStatus: string | null
   paymentRef: string | null
   subtotal: number | null
@@ -83,6 +99,14 @@ export type OrderCountAggregateOutputType = {
   number: number
   status: number
   paymentMethod: number
+  paymentMethodLabel: number
+  paymentAccountName: number
+  paymentAccountNumber: number
+  paymentInstructions: number
+  paymentOptionId: number
+  customerPaymentReference: number
+  paymentReceiptPath: number
+  paymentReceiptContentType: number
   paymentStatus: number
   paymentRef: number
   subtotal: number
@@ -117,6 +141,14 @@ export type OrderMinAggregateInputType = {
   number?: true
   status?: true
   paymentMethod?: true
+  paymentMethodLabel?: true
+  paymentAccountName?: true
+  paymentAccountNumber?: true
+  paymentInstructions?: true
+  paymentOptionId?: true
+  customerPaymentReference?: true
+  paymentReceiptPath?: true
+  paymentReceiptContentType?: true
   paymentStatus?: true
   paymentRef?: true
   subtotal?: true
@@ -137,6 +169,14 @@ export type OrderMaxAggregateInputType = {
   number?: true
   status?: true
   paymentMethod?: true
+  paymentMethodLabel?: true
+  paymentAccountName?: true
+  paymentAccountNumber?: true
+  paymentInstructions?: true
+  paymentOptionId?: true
+  customerPaymentReference?: true
+  paymentReceiptPath?: true
+  paymentReceiptContentType?: true
   paymentStatus?: true
   paymentRef?: true
   subtotal?: true
@@ -157,6 +197,14 @@ export type OrderCountAggregateInputType = {
   number?: true
   status?: true
   paymentMethod?: true
+  paymentMethodLabel?: true
+  paymentAccountName?: true
+  paymentAccountNumber?: true
+  paymentInstructions?: true
+  paymentOptionId?: true
+  customerPaymentReference?: true
+  paymentReceiptPath?: true
+  paymentReceiptContentType?: true
   paymentStatus?: true
   paymentRef?: true
   subtotal?: true
@@ -264,6 +312,14 @@ export type OrderGroupByOutputType = {
   number: string
   status: string
   paymentMethod: string
+  paymentMethodLabel: string | null
+  paymentAccountName: string | null
+  paymentAccountNumber: string | null
+  paymentInstructions: string | null
+  paymentOptionId: string | null
+  customerPaymentReference: string | null
+  paymentReceiptPath: string | null
+  paymentReceiptContentType: string | null
   paymentStatus: string
   paymentRef: string | null
   subtotal: number
@@ -307,6 +363,14 @@ export type OrderWhereInput = {
   number?: Prisma.StringFilter<"Order"> | string
   status?: Prisma.StringFilter<"Order"> | string
   paymentMethod?: Prisma.StringFilter<"Order"> | string
+  paymentMethodLabel?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentAccountName?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentAccountNumber?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentInstructions?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentOptionId?: Prisma.StringNullableFilter<"Order"> | string | null
+  customerPaymentReference?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentReceiptPath?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentReceiptContentType?: Prisma.StringNullableFilter<"Order"> | string | null
   paymentStatus?: Prisma.StringFilter<"Order"> | string
   paymentRef?: Prisma.StringNullableFilter<"Order"> | string | null
   subtotal?: Prisma.IntFilter<"Order"> | number
@@ -320,6 +384,7 @@ export type OrderWhereInput = {
   notes?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   userId?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentOption?: Prisma.XOR<Prisma.PaymentOptionNullableScalarRelationFilter, Prisma.PaymentOptionWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
 }
@@ -329,6 +394,14 @@ export type OrderOrderByWithRelationInput = {
   number?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
+  paymentMethodLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentAccountName?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentAccountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentOptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerPaymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentReceiptPath?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentReceiptContentType?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   paymentRef?: Prisma.SortOrderInput | Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -342,6 +415,7 @@ export type OrderOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentOption?: Prisma.PaymentOptionOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   items?: Prisma.OrderItemOrderByRelationAggregateInput
 }
@@ -355,6 +429,14 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   status?: Prisma.StringFilter<"Order"> | string
   paymentMethod?: Prisma.StringFilter<"Order"> | string
+  paymentMethodLabel?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentAccountName?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentAccountNumber?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentInstructions?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentOptionId?: Prisma.StringNullableFilter<"Order"> | string | null
+  customerPaymentReference?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentReceiptPath?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentReceiptContentType?: Prisma.StringNullableFilter<"Order"> | string | null
   paymentStatus?: Prisma.StringFilter<"Order"> | string
   subtotal?: Prisma.IntFilter<"Order"> | number
   shipping?: Prisma.IntFilter<"Order"> | number
@@ -367,6 +449,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   userId?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentOption?: Prisma.XOR<Prisma.PaymentOptionNullableScalarRelationFilter, Prisma.PaymentOptionWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
 }, "id" | "number" | "paymentRef">
@@ -376,6 +459,14 @@ export type OrderOrderByWithAggregationInput = {
   number?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
+  paymentMethodLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentAccountName?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentAccountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentOptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerPaymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentReceiptPath?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentReceiptContentType?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   paymentRef?: Prisma.SortOrderInput | Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -404,6 +495,14 @@ export type OrderScalarWhereWithAggregatesInput = {
   number?: Prisma.StringWithAggregatesFilter<"Order"> | string
   status?: Prisma.StringWithAggregatesFilter<"Order"> | string
   paymentMethod?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  paymentMethodLabel?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  paymentAccountName?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  paymentAccountNumber?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  paymentInstructions?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  paymentOptionId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  customerPaymentReference?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  paymentReceiptPath?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  paymentReceiptContentType?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   paymentStatus?: Prisma.StringWithAggregatesFilter<"Order"> | string
   paymentRef?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   subtotal?: Prisma.IntWithAggregatesFilter<"Order"> | number
@@ -424,6 +523,13 @@ export type OrderCreateInput = {
   number: string
   status?: string
   paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
   paymentStatus?: string
   paymentRef?: string | null
   subtotal: number
@@ -436,6 +542,7 @@ export type OrderCreateInput = {
   address: string
   notes?: string | null
   createdAt?: Date | string
+  paymentOption?: Prisma.PaymentOptionCreateNestedOneWithoutOrdersInput
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
 }
@@ -445,6 +552,14 @@ export type OrderUncheckedCreateInput = {
   number: string
   status?: string
   paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  paymentOptionId?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
   paymentStatus?: string
   paymentRef?: string | null
   subtotal: number
@@ -466,6 +581,13 @@ export type OrderUpdateInput = {
   number?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subtotal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -478,6 +600,7 @@ export type OrderUpdateInput = {
   address?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentOption?: Prisma.PaymentOptionUpdateOneWithoutOrdersNestedInput
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
 }
@@ -487,6 +610,14 @@ export type OrderUncheckedUpdateInput = {
   number?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subtotal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -508,6 +639,14 @@ export type OrderCreateManyInput = {
   number: string
   status?: string
   paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  paymentOptionId?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
   paymentStatus?: string
   paymentRef?: string | null
   subtotal: number
@@ -528,6 +667,13 @@ export type OrderUpdateManyMutationInput = {
   number?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subtotal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -547,6 +693,14 @@ export type OrderUncheckedUpdateManyInput = {
   number?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subtotal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -567,6 +721,14 @@ export type OrderCountOrderByAggregateInput = {
   number?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
+  paymentMethodLabel?: Prisma.SortOrder
+  paymentAccountName?: Prisma.SortOrder
+  paymentAccountNumber?: Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrder
+  paymentOptionId?: Prisma.SortOrder
+  customerPaymentReference?: Prisma.SortOrder
+  paymentReceiptPath?: Prisma.SortOrder
+  paymentReceiptContentType?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   paymentRef?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -593,6 +755,14 @@ export type OrderMaxOrderByAggregateInput = {
   number?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
+  paymentMethodLabel?: Prisma.SortOrder
+  paymentAccountName?: Prisma.SortOrder
+  paymentAccountNumber?: Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrder
+  paymentOptionId?: Prisma.SortOrder
+  customerPaymentReference?: Prisma.SortOrder
+  paymentReceiptPath?: Prisma.SortOrder
+  paymentReceiptContentType?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   paymentRef?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -613,6 +783,14 @@ export type OrderMinOrderByAggregateInput = {
   number?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
+  paymentMethodLabel?: Prisma.SortOrder
+  paymentAccountName?: Prisma.SortOrder
+  paymentAccountNumber?: Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrder
+  paymentOptionId?: Prisma.SortOrder
+  customerPaymentReference?: Prisma.SortOrder
+  paymentReceiptPath?: Prisma.SortOrder
+  paymentReceiptContentType?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   paymentRef?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -634,11 +812,6 @@ export type OrderSumOrderByAggregateInput = {
   total?: Prisma.SortOrder
 }
 
-export type OrderScalarRelationFilter = {
-  is?: Prisma.OrderWhereInput
-  isNot?: Prisma.OrderWhereInput
-}
-
 export type OrderListRelationFilter = {
   every?: Prisma.OrderWhereInput
   some?: Prisma.OrderWhereInput
@@ -649,8 +822,55 @@ export type OrderOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type OrderScalarRelationFilter = {
+  is?: Prisma.OrderWhereInput
+  isNot?: Prisma.OrderWhereInput
+}
+
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type OrderCreateNestedManyWithoutPaymentOptionInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentOptionInput, Prisma.OrderUncheckedCreateWithoutPaymentOptionInput> | Prisma.OrderCreateWithoutPaymentOptionInput[] | Prisma.OrderUncheckedCreateWithoutPaymentOptionInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentOptionInput | Prisma.OrderCreateOrConnectWithoutPaymentOptionInput[]
+  createMany?: Prisma.OrderCreateManyPaymentOptionInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUncheckedCreateNestedManyWithoutPaymentOptionInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentOptionInput, Prisma.OrderUncheckedCreateWithoutPaymentOptionInput> | Prisma.OrderCreateWithoutPaymentOptionInput[] | Prisma.OrderUncheckedCreateWithoutPaymentOptionInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentOptionInput | Prisma.OrderCreateOrConnectWithoutPaymentOptionInput[]
+  createMany?: Prisma.OrderCreateManyPaymentOptionInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUpdateManyWithoutPaymentOptionNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentOptionInput, Prisma.OrderUncheckedCreateWithoutPaymentOptionInput> | Prisma.OrderCreateWithoutPaymentOptionInput[] | Prisma.OrderUncheckedCreateWithoutPaymentOptionInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentOptionInput | Prisma.OrderCreateOrConnectWithoutPaymentOptionInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPaymentOptionInput | Prisma.OrderUpsertWithWhereUniqueWithoutPaymentOptionInput[]
+  createMany?: Prisma.OrderCreateManyPaymentOptionInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPaymentOptionInput | Prisma.OrderUpdateWithWhereUniqueWithoutPaymentOptionInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPaymentOptionInput | Prisma.OrderUpdateManyWithWhereWithoutPaymentOptionInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderUncheckedUpdateManyWithoutPaymentOptionNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentOptionInput, Prisma.OrderUncheckedCreateWithoutPaymentOptionInput> | Prisma.OrderCreateWithoutPaymentOptionInput[] | Prisma.OrderUncheckedCreateWithoutPaymentOptionInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentOptionInput | Prisma.OrderCreateOrConnectWithoutPaymentOptionInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPaymentOptionInput | Prisma.OrderUpsertWithWhereUniqueWithoutPaymentOptionInput[]
+  createMany?: Prisma.OrderCreateManyPaymentOptionInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPaymentOptionInput | Prisma.OrderUpdateWithWhereUniqueWithoutPaymentOptionInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPaymentOptionInput | Prisma.OrderUpdateManyWithWhereWithoutPaymentOptionInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
 export type OrderCreateNestedOneWithoutItemsInput = {
@@ -709,11 +929,18 @@ export type OrderUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
-export type OrderCreateWithoutItemsInput = {
+export type OrderCreateWithoutPaymentOptionInput = {
   id?: string
   number: string
   status?: string
   paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
   paymentStatus?: string
   paymentRef?: string | null
   subtotal: number
@@ -727,6 +954,120 @@ export type OrderCreateWithoutItemsInput = {
   notes?: string | null
   createdAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutPaymentOptionInput = {
+  id?: string
+  number: string
+  status?: string
+  paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
+  paymentStatus?: string
+  paymentRef?: string | null
+  subtotal: number
+  shipping: number
+  total: number
+  fullName: string
+  phone: string
+  email?: string | null
+  city: string
+  address: string
+  notes?: string | null
+  createdAt?: Date | string
+  userId?: string | null
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutPaymentOptionInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPaymentOptionInput, Prisma.OrderUncheckedCreateWithoutPaymentOptionInput>
+}
+
+export type OrderCreateManyPaymentOptionInputEnvelope = {
+  data: Prisma.OrderCreateManyPaymentOptionInput | Prisma.OrderCreateManyPaymentOptionInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutPaymentOptionInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutPaymentOptionInput, Prisma.OrderUncheckedUpdateWithoutPaymentOptionInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPaymentOptionInput, Prisma.OrderUncheckedCreateWithoutPaymentOptionInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutPaymentOptionInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutPaymentOptionInput, Prisma.OrderUncheckedUpdateWithoutPaymentOptionInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutPaymentOptionInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutPaymentOptionInput>
+}
+
+export type OrderScalarWhereInput = {
+  AND?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+  OR?: Prisma.OrderScalarWhereInput[]
+  NOT?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+  id?: Prisma.StringFilter<"Order"> | string
+  number?: Prisma.StringFilter<"Order"> | string
+  status?: Prisma.StringFilter<"Order"> | string
+  paymentMethod?: Prisma.StringFilter<"Order"> | string
+  paymentMethodLabel?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentAccountName?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentAccountNumber?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentInstructions?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentOptionId?: Prisma.StringNullableFilter<"Order"> | string | null
+  customerPaymentReference?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentReceiptPath?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentReceiptContentType?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentStatus?: Prisma.StringFilter<"Order"> | string
+  paymentRef?: Prisma.StringNullableFilter<"Order"> | string | null
+  subtotal?: Prisma.IntFilter<"Order"> | number
+  shipping?: Prisma.IntFilter<"Order"> | number
+  total?: Prisma.IntFilter<"Order"> | number
+  fullName?: Prisma.StringFilter<"Order"> | string
+  phone?: Prisma.StringFilter<"Order"> | string
+  email?: Prisma.StringNullableFilter<"Order"> | string | null
+  city?: Prisma.StringFilter<"Order"> | string
+  address?: Prisma.StringFilter<"Order"> | string
+  notes?: Prisma.StringNullableFilter<"Order"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  userId?: Prisma.StringNullableFilter<"Order"> | string | null
+}
+
+export type OrderCreateWithoutItemsInput = {
+  id?: string
+  number: string
+  status?: string
+  paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
+  paymentStatus?: string
+  paymentRef?: string | null
+  subtotal: number
+  shipping: number
+  total: number
+  fullName: string
+  phone: string
+  email?: string | null
+  city: string
+  address: string
+  notes?: string | null
+  createdAt?: Date | string
+  paymentOption?: Prisma.PaymentOptionCreateNestedOneWithoutOrdersInput
+  user?: Prisma.UserCreateNestedOneWithoutOrdersInput
 }
 
 export type OrderUncheckedCreateWithoutItemsInput = {
@@ -734,6 +1075,14 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   number: string
   status?: string
   paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  paymentOptionId?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
   paymentStatus?: string
   paymentRef?: string | null
   subtotal: number
@@ -770,6 +1119,13 @@ export type OrderUpdateWithoutItemsInput = {
   number?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subtotal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -782,6 +1138,7 @@ export type OrderUpdateWithoutItemsInput = {
   address?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentOption?: Prisma.PaymentOptionUpdateOneWithoutOrdersNestedInput
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
 }
 
@@ -790,6 +1147,14 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   number?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subtotal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -810,6 +1175,13 @@ export type OrderCreateWithoutUserInput = {
   number: string
   status?: string
   paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
   paymentStatus?: string
   paymentRef?: string | null
   subtotal: number
@@ -822,6 +1194,7 @@ export type OrderCreateWithoutUserInput = {
   address: string
   notes?: string | null
   createdAt?: Date | string
+  paymentOption?: Prisma.PaymentOptionCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
 }
 
@@ -830,6 +1203,14 @@ export type OrderUncheckedCreateWithoutUserInput = {
   number: string
   status?: string
   paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  paymentOptionId?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
   paymentStatus?: string
   paymentRef?: string | null
   subtotal: number
@@ -852,6 +1233,7 @@ export type OrderCreateOrConnectWithoutUserInput = {
 
 export type OrderCreateManyUserInputEnvelope = {
   data: Prisma.OrderCreateManyUserInput | Prisma.OrderCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
 export type OrderUpsertWithWhereUniqueWithoutUserInput = {
@@ -870,27 +1252,114 @@ export type OrderUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutUserInput>
 }
 
-export type OrderScalarWhereInput = {
-  AND?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
-  OR?: Prisma.OrderScalarWhereInput[]
-  NOT?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
-  id?: Prisma.StringFilter<"Order"> | string
-  number?: Prisma.StringFilter<"Order"> | string
-  status?: Prisma.StringFilter<"Order"> | string
-  paymentMethod?: Prisma.StringFilter<"Order"> | string
-  paymentStatus?: Prisma.StringFilter<"Order"> | string
-  paymentRef?: Prisma.StringNullableFilter<"Order"> | string | null
-  subtotal?: Prisma.IntFilter<"Order"> | number
-  shipping?: Prisma.IntFilter<"Order"> | number
-  total?: Prisma.IntFilter<"Order"> | number
-  fullName?: Prisma.StringFilter<"Order"> | string
-  phone?: Prisma.StringFilter<"Order"> | string
-  email?: Prisma.StringNullableFilter<"Order"> | string | null
-  city?: Prisma.StringFilter<"Order"> | string
-  address?: Prisma.StringFilter<"Order"> | string
-  notes?: Prisma.StringNullableFilter<"Order"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
-  userId?: Prisma.StringNullableFilter<"Order"> | string | null
+export type OrderCreateManyPaymentOptionInput = {
+  id?: string
+  number: string
+  status?: string
+  paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
+  paymentStatus?: string
+  paymentRef?: string | null
+  subtotal: number
+  shipping: number
+  total: number
+  fullName: string
+  phone: string
+  email?: string | null
+  city: string
+  address: string
+  notes?: string | null
+  createdAt?: Date | string
+  userId?: string | null
+}
+
+export type OrderUpdateWithoutPaymentOptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping?: Prisma.IntFieldUpdateOperationsInput | number
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutPaymentOptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping?: Prisma.IntFieldUpdateOperationsInput | number
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateManyWithoutPaymentOptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping?: Prisma.IntFieldUpdateOperationsInput | number
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type OrderCreateManyUserInput = {
@@ -898,6 +1367,14 @@ export type OrderCreateManyUserInput = {
   number: string
   status?: string
   paymentMethod: string
+  paymentMethodLabel?: string | null
+  paymentAccountName?: string | null
+  paymentAccountNumber?: string | null
+  paymentInstructions?: string | null
+  paymentOptionId?: string | null
+  customerPaymentReference?: string | null
+  paymentReceiptPath?: string | null
+  paymentReceiptContentType?: string | null
   paymentStatus?: string
   paymentRef?: string | null
   subtotal: number
@@ -917,6 +1394,13 @@ export type OrderUpdateWithoutUserInput = {
   number?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subtotal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -929,6 +1413,7 @@ export type OrderUpdateWithoutUserInput = {
   address?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentOption?: Prisma.PaymentOptionUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
 }
 
@@ -937,6 +1422,14 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   number?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subtotal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -957,6 +1450,14 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
   number?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPaymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReceiptContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentStatus?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subtotal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1007,6 +1508,14 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   number?: boolean
   status?: boolean
   paymentMethod?: boolean
+  paymentMethodLabel?: boolean
+  paymentAccountName?: boolean
+  paymentAccountNumber?: boolean
+  paymentInstructions?: boolean
+  paymentOptionId?: boolean
+  customerPaymentReference?: boolean
+  paymentReceiptPath?: boolean
+  paymentReceiptContentType?: boolean
   paymentStatus?: boolean
   paymentRef?: boolean
   subtotal?: boolean
@@ -1020,6 +1529,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notes?: boolean
   createdAt?: boolean
   userId?: boolean
+  paymentOption?: boolean | Prisma.Order$paymentOptionArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
@@ -1030,6 +1540,14 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   number?: boolean
   status?: boolean
   paymentMethod?: boolean
+  paymentMethodLabel?: boolean
+  paymentAccountName?: boolean
+  paymentAccountNumber?: boolean
+  paymentInstructions?: boolean
+  paymentOptionId?: boolean
+  customerPaymentReference?: boolean
+  paymentReceiptPath?: boolean
+  paymentReceiptContentType?: boolean
   paymentStatus?: boolean
   paymentRef?: boolean
   subtotal?: boolean
@@ -1043,6 +1561,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   notes?: boolean
   createdAt?: boolean
   userId?: boolean
+  paymentOption?: boolean | Prisma.Order$paymentOptionArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -1051,6 +1570,14 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   number?: boolean
   status?: boolean
   paymentMethod?: boolean
+  paymentMethodLabel?: boolean
+  paymentAccountName?: boolean
+  paymentAccountNumber?: boolean
+  paymentInstructions?: boolean
+  paymentOptionId?: boolean
+  customerPaymentReference?: boolean
+  paymentReceiptPath?: boolean
+  paymentReceiptContentType?: boolean
   paymentStatus?: boolean
   paymentRef?: boolean
   subtotal?: boolean
@@ -1064,6 +1591,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   notes?: boolean
   createdAt?: boolean
   userId?: boolean
+  paymentOption?: boolean | Prisma.Order$paymentOptionArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -1072,6 +1600,14 @@ export type OrderSelectScalar = {
   number?: boolean
   status?: boolean
   paymentMethod?: boolean
+  paymentMethodLabel?: boolean
+  paymentAccountName?: boolean
+  paymentAccountNumber?: boolean
+  paymentInstructions?: boolean
+  paymentOptionId?: boolean
+  customerPaymentReference?: boolean
+  paymentReceiptPath?: boolean
+  paymentReceiptContentType?: boolean
   paymentStatus?: boolean
   paymentRef?: boolean
   subtotal?: boolean
@@ -1087,22 +1623,26 @@ export type OrderSelectScalar = {
   userId?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "status" | "paymentMethod" | "paymentStatus" | "paymentRef" | "subtotal" | "shipping" | "total" | "fullName" | "phone" | "email" | "city" | "address" | "notes" | "createdAt" | "userId", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "status" | "paymentMethod" | "paymentMethodLabel" | "paymentAccountName" | "paymentAccountNumber" | "paymentInstructions" | "paymentOptionId" | "customerPaymentReference" | "paymentReceiptPath" | "paymentReceiptContentType" | "paymentStatus" | "paymentRef" | "subtotal" | "shipping" | "total" | "fullName" | "phone" | "email" | "city" | "address" | "notes" | "createdAt" | "userId", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  paymentOption?: boolean | Prisma.Order$paymentOptionArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  paymentOption?: boolean | Prisma.Order$paymentOptionArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
 }
 export type OrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  paymentOption?: boolean | Prisma.Order$paymentOptionArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
 }
 
 export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Order"
   objects: {
+    paymentOption: Prisma.$PaymentOptionPayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs> | null
     items: Prisma.$OrderItemPayload<ExtArgs>[]
   }
@@ -1117,9 +1657,17 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
      */
     status: string
     /**
-     * cod | telebirr | cbe | chapa
+     * cod | transfer | chapa
      */
     paymentMethod: string
+    paymentMethodLabel: string | null
+    paymentAccountName: string | null
+    paymentAccountNumber: string | null
+    paymentInstructions: string | null
+    paymentOptionId: string | null
+    customerPaymentReference: string | null
+    paymentReceiptPath: string | null
+    paymentReceiptContentType: string | null
     /**
      * unpaid | paid | failed | refunded
      */
@@ -1533,6 +2081,7 @@ readonly fields: OrderFieldRefs;
  */
 export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  paymentOption<T extends Prisma.Order$paymentOptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$paymentOptionArgs<ExtArgs>>): Prisma.Prisma__PaymentOptionClient<runtime.Types.Result.GetResult<Prisma.$PaymentOptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.Order$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Order$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1568,6 +2117,14 @@ export interface OrderFieldRefs {
   readonly number: Prisma.FieldRef<"Order", 'String'>
   readonly status: Prisma.FieldRef<"Order", 'String'>
   readonly paymentMethod: Prisma.FieldRef<"Order", 'String'>
+  readonly paymentMethodLabel: Prisma.FieldRef<"Order", 'String'>
+  readonly paymentAccountName: Prisma.FieldRef<"Order", 'String'>
+  readonly paymentAccountNumber: Prisma.FieldRef<"Order", 'String'>
+  readonly paymentInstructions: Prisma.FieldRef<"Order", 'String'>
+  readonly paymentOptionId: Prisma.FieldRef<"Order", 'String'>
+  readonly customerPaymentReference: Prisma.FieldRef<"Order", 'String'>
+  readonly paymentReceiptPath: Prisma.FieldRef<"Order", 'String'>
+  readonly paymentReceiptContentType: Prisma.FieldRef<"Order", 'String'>
   readonly paymentStatus: Prisma.FieldRef<"Order", 'String'>
   readonly paymentRef: Prisma.FieldRef<"Order", 'String'>
   readonly subtotal: Prisma.FieldRef<"Order", 'Int'>
@@ -1815,6 +2372,7 @@ export type OrderCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * The data used to create many Orders.
    */
   data: Prisma.OrderCreateManyInput | Prisma.OrderCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1833,6 +2391,7 @@ export type OrderCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many Orders.
    */
   data: Prisma.OrderCreateManyInput | Prisma.OrderCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */
@@ -1977,6 +2536,25 @@ export type OrderDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Orders to delete.
    */
   limit?: number
+}
+
+/**
+ * Order.paymentOption
+ */
+export type Order$paymentOptionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentOption
+   */
+  select?: Prisma.PaymentOptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentOption
+   */
+  omit?: Prisma.PaymentOptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentOptionInclude<ExtArgs> | null
+  where?: Prisma.PaymentOptionWhereInput
 }
 
 /**

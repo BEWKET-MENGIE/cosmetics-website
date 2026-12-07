@@ -14,7 +14,7 @@ interface FeaturedArticleProps {
 
 export const FeaturedArticle: React.FC<FeaturedArticleProps> = ({ article }) => {
   return (
-    <article className="group relative grid overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-shadow duration-300 focus-within:ring-2 focus-within:ring-rose-500 hover:shadow-xl lg:grid-cols-2">
+    <article className="uniform-card group relative grid h-[420px] overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 focus-within:ring-2 focus-within:ring-emerald-500 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl lg:grid-cols-2">
       <div className="relative aspect-[16/11] overflow-hidden bg-slate-100 lg:aspect-auto lg:min-h-[420px]">
         <Image
           src={article.image}

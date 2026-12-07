@@ -72,6 +72,36 @@ export async function POST(request: Request) {
 
   const session = await auth.api.getSession({ headers: request.headers });
   const userId = session?.user.id ?? null;
+  let paymentOptionId: string | null = null;
+  let paymentMethodLabel: string | null = null;
+  let paymentAccountName: string | null = null;
+  let paymentAccountNumber: string | null = null;
+  let paymentInstructions: string | null = null;
+
+  if (input.paymentMethod === 'transfer') {
+    const paymentOption = await db.paymentOption.findUnique({
+      where: { id: input.paymentOptionId ?? '' },
+      select: {
+        id: true,
+        name: true,
+        accountName: true,
+        accountNumber: true,
+        instructions: true,
+        isEnabled: true,
+      },
+    });
+    if (!paymentOption?.isEnabled) {
+      return json(
+        { code: 'validation', error: 'Choose an available payment method.', fields: { paymentOptionId: 'This payment method is unavailable.' } },
+        400,
+      );
+    }
+    paymentOptionId = paymentOption.id;
+    paymentMethodLabel = paymentOption.name;
+    paymentAccountName = paymentOption.accountName;
+    paymentAccountNumber = paymentOption.accountNumber;
+    paymentInstructions = paymentOption.instructions;
+  }
 
   try {
     // One all-or-nothing step: take the stock off, then save the order.
@@ -90,6 +120,15 @@ export async function POST(request: Request) {
           userId,
           status: 'pending',
           paymentMethod: input.paymentMethod,
+          paymentMethodLabel:
+            input.paymentMethod === 'chapa' && input.onlinePaymentMethod
+              ? `${input.onlinePaymentMethod === 'cbe_birr' ? 'CBE Birr' : input.onlinePaymentMethod === 'telebirr' ? 'Telebirr' : 'Card'} via Chapa`
+              : paymentMethodLabel,
+          paymentOptionId,
+          paymentAccountName,
+          paymentAccountNumber,
+          paymentInstructions,
+          customerPaymentReference: input.paymentReference ?? null,
           paymentStatus: 'unpaid',
           subtotal,
           shipping,
@@ -125,6 +164,7 @@ export async function POST(request: Request) {
           fullName: created.fullName,
           phone: created.phone,
           email: created.email ?? '',
+          paymentOption: input.onlinePaymentMethod,
         });
       } catch (error) {
         console.error('Could not start payment', error);

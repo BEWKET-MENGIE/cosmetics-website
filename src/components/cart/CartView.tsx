@@ -99,7 +99,6 @@ export const CartView: React.FC = () => {
               </div>
             </dl>
 
-            {/* TODO: create app/checkout/page.tsx — this link 404s until then */}
             <Button href="/checkout" className="mt-6 w-full gap-2 py-3.5 shadow-lg shadow-rose-200">
               Proceed to Checkout <ArrowRight size={16} aria-hidden="true" />
             </Button>

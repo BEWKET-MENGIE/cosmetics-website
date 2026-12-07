@@ -35,12 +35,12 @@ export const SITE: SiteConfig = {
   description:
     'Elevating natural beauty through organic, eco-friendly luxury skincare and cosmetics.',
   contact: {
-    email: 'support@lumiere.com',
-    phone: '+1 (800) 555-0199',
-    phoneHref: 'tel:+18005550199',
-    address: 'New York, NY 10001',
+    email: 'mengiebewket@gmail.com',
+    phone: '0911 000 000',
+    phoneHref: 'tel:+251911000000',
+    address: 'Addis Ababa, Ethiopia',
   },
-  // TODO: replace with your real details. Customers send money to these.
+  // Where customers send payments for manual transfer orders.
   payments: {
     telebirr: { accountName: 'LUMIÈRE Cosmetics', number: '0911 000 000' },
     cbe: {
@@ -49,12 +49,8 @@ export const SITE: SiteConfig = {
       accountNumber: '1000 0000 0000 0',
     },
   },
-  // TODO: replace with your real profile addresses
-  socials: [
-    { platform: 'instagram', label: 'Instagram', href: 'https://instagram.com' },
-    { platform: 'facebook', label: 'Facebook', href: 'https://facebook.com' },
-    { platform: 'x', label: 'X (Twitter)', href: 'https://x.com' },
-  ],
+  // Keep this empty until official brand profiles are available.
+  socials: [],
 };
 
 /** Your public web address. Set NEXT_PUBLIC_SITE_URL in .env.local once you have a domain. */

@@ -12,6 +12,8 @@ const ICON_PATHS: Record<SocialPlatform, string> = {
 };
 
 export const SocialLinks: React.FC = () => {
+  if (SITE.socials.length === 0) return null;
+
   return (
     <ul className="flex items-center gap-3">
       {SITE.socials.map(({ platform, label, href }) => (

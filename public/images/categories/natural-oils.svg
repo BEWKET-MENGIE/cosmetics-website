@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#B99A65"/>
+      <stop offset=".45" stop-color="#E8C978"/>
+      <stop offset="1" stop-color="#8B6638"/>
+    </linearGradient>
+    <linearGradient id="oil" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#E8C978"/>
+      <stop offset="1" stop-color="#BD7E36"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="40" fill="#F8F2E9"/>
+  <circle cx="455" cy="145" r="120" fill="#F48CA9" opacity=".2"/>
+  <circle cx="115" cy="485" r="150" fill="#D9B66F" opacity=".18"/>
+  <path d="M118 416c47-4 82-33 94-83-54 1-87 30-94 83Zm48 54c5-44 34-72 79-80-3 49-31 77-79 80Zm250-92c-48-5-81-34-91-84 54 2 86 31 91 84Zm-48 54c-5-44-34-72-79-80 3 49 31 77 79 80Z" fill="#41664D"/>
+  <path d="M160 470c48-72 103-118 170-151m-117 151c36-64 91-107 151-140m112 120c-47-70-100-111-159-137" fill="none" stroke="#294538" stroke-linecap="round" stroke-width="7"/>
+  <ellipse cx="300" cy="495" rx="130" ry="22" fill="#18352B" opacity=".12"/>
+  <rect x="235" y="185" width="130" height="285" rx="28" fill="url(#glass)" stroke="#8B6638" stroke-width="4"/>
+  <path d="M247 306h106v134c0 11-9 20-20 20h-66c-11 0-20-9-20-20V306Z" fill="url(#oil)" opacity=".93"/>
+  <rect x="255" y="137" width="90" height="55" rx="12" fill="#18352B"/>
+  <rect x="276" y="111" width="48" height="34" rx="7" fill="#294538"/>
+  <rect x="250" y="270" width="100" height="112" rx="8" fill="#F8F2E9" opacity=".95"/>
+  <text x="300" y="315" fill="#18352B" font-family="Georgia,serif" font-size="16" letter-spacing="2" text-anchor="middle">LUMIERE</text>
+  <text x="300" y="344" fill="#9B7846" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" text-anchor="middle">BOTANICAL</text>
+  <text x="300" y="366" fill="#18352B" font-family="Arial,sans-serif" font-size="13" letter-spacing="3" text-anchor="middle">FACE OIL</text>
+</svg>

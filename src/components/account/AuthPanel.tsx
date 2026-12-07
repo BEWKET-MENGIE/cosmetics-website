@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { MailCheck } from 'lucide-react';
 import { Field } from '@/components/ui/FormField';
+import { PasswordField } from '@/components/ui/PasswordField';
 import { authClient } from '@/lib/auth-client';
 
 type Mode = 'signin' | 'signup';
@@ -125,10 +126,9 @@ export const AuthPanel: React.FC = () => {
             }}
             error={errors.email}
           />
-          <Field
+          <PasswordField
             id="auth-password"
             label="Password"
-            type="password"
             autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
             required
             value={password}
@@ -138,6 +138,7 @@ export const AuthPanel: React.FC = () => {
             }}
             error={errors.password}
             hint={mode === 'signup' ? 'At least 8 characters.' : undefined}
+            key={mode}
           />
 
           {mode === 'signin' && (

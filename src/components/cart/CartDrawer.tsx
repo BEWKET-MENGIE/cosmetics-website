@@ -111,7 +111,6 @@ export const CartDrawer: React.FC = () => {
             </div>
             <p className="text-[11px] text-slate-500">Shipping and taxes calculated at checkout.</p>
 
-            {/* TODO: create app/checkout/page.tsx — this link 404s until then */}
             <Button
               href="/checkout"
               onClick={close}

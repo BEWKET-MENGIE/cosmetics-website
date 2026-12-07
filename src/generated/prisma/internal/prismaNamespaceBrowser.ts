@@ -54,6 +54,7 @@ export const ModelName = {
   Category: 'Category',
   Product: 'Product',
   Order: 'Order',
+  PaymentOption: 'PaymentOption',
   OrderItem: 'OrderItem',
   Article: 'Article',
   Testimonial: 'Testimonial',
@@ -72,6 +73,9 @@ export type ModelName = (typeof ModelName)[keyof typeof ModelName]
  */
 
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
+  ReadUncommitted: 'ReadUncommitted',
+  ReadCommitted: 'ReadCommitted',
+  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 } as const)
 
@@ -117,6 +121,14 @@ export const OrderScalarFieldEnum = {
   number: 'number',
   status: 'status',
   paymentMethod: 'paymentMethod',
+  paymentMethodLabel: 'paymentMethodLabel',
+  paymentAccountName: 'paymentAccountName',
+  paymentAccountNumber: 'paymentAccountNumber',
+  paymentInstructions: 'paymentInstructions',
+  paymentOptionId: 'paymentOptionId',
+  customerPaymentReference: 'customerPaymentReference',
+  paymentReceiptPath: 'paymentReceiptPath',
+  paymentReceiptContentType: 'paymentReceiptContentType',
   paymentStatus: 'paymentStatus',
   paymentRef: 'paymentRef',
   subtotal: 'subtotal',
@@ -133,6 +145,21 @@ export const OrderScalarFieldEnum = {
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const PaymentOptionScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  accountName: 'accountName',
+  accountNumber: 'accountNumber',
+  instructions: 'instructions',
+  sortOrder: 'sortOrder',
+  isEnabled: 'isEnabled',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentOptionScalarFieldEnum = (typeof PaymentOptionScalarFieldEnum)[keyof typeof PaymentOptionScalarFieldEnum]
 
 
 export const OrderItemScalarFieldEnum = {
@@ -269,6 +296,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 export const NullsOrder = {

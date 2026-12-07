@@ -109,6 +109,26 @@ img:hover {
   transform: scale(1.06);
 }
 
+.uniform-card {
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(16, 37, 29, 0.06);
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    background-color 300ms ease;
+  text-align: center;
+}
+
+.uniform-card .uniform-card-title {
+  text-align: center;
+}
+
+.uniform-card:hover {
+  border-color: #10b981;
+}
+
 /* ==========================================
 4. SELECTION
 ========================================== */

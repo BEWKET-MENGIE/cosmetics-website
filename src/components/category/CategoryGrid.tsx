@@ -14,7 +14,7 @@ export async function CategoryGrid() {
         <li key={cat.slug} className="flex">
           <Link
             href={categoryHref(cat.slug)}
-            className="group relative flex min-h-[260px] flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-slate-900 p-8 shadow-sm transition-all duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500"
+            className="uniform-card group relative flex h-80 flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-slate-900 p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
           >
             {/* Background image + dark overlay (keeps the white text readable) */}
             <Image
@@ -39,8 +39,8 @@ export async function CategoryGrid() {
               </span>
             </div>
 
-            <div className="relative z-10 mt-12 text-white">
-              <h2 className="mb-1 font-serif text-2xl font-bold transition-colors group-hover:text-rose-200">
+            <div className="relative z-10 mt-12 text-center text-white">
+              <h2 className="uniform-card-title mb-1 font-serif text-2xl font-bold transition-colors group-hover:text-emerald-200">
                 {cat.name}
               </h2>
               <p className="max-w-md text-xs leading-relaxed text-slate-200">{cat.description}</p>
