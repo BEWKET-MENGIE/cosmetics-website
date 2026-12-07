@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Field } from '@/components/ui/FormField';
+import { PasswordField } from '@/components/ui/PasswordField';
 import { authClient } from '@/lib/auth-client';
 
 type Errors = { password?: string; confirm?: string };
@@ -86,10 +87,9 @@ export const ResetPasswordForm: React.FC = () => {
     <form onSubmit={onSubmit} noValidate className={`${card} space-y-5`}>
       <h1 className="font-serif text-2xl font-bold text-slate-900">Choose a new password</h1>
 
-      <Field
+      <PasswordField
         id="reset-password"
         label="New password"
-        type="password"
         autoComplete="new-password"
         required
         value={password}
@@ -100,10 +100,9 @@ export const ResetPasswordForm: React.FC = () => {
         error={errors.password}
         hint="At least 8 characters."
       />
-      <Field
+      <PasswordField
         id="reset-confirm"
         label="Repeat the password"
-        type="password"
         autoComplete="new-password"
         required
         value={confirm}

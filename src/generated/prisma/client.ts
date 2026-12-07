@@ -57,6 +57,11 @@ export type Product = Prisma.ProductModel
  */
 export type Order = Prisma.OrderModel
 /**
+ * Model PaymentOption
+ * 
+ */
+export type PaymentOption = Prisma.PaymentOptionModel
+/**
  * Model OrderItem
  * 
  */

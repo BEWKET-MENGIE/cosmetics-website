@@ -10,8 +10,8 @@ import { Button } from '@/components/ui/Button';
 import { Field, SelectField, TextAreaField } from '@/components/ui/FormField';
 import { postJson } from '@/lib/api';
 import { ETHIOPIAN_CITIES } from '@/lib/constants';
-import { CHECKOUT_METHODS, calcShipping, saveLastOrder } from '@/lib/orders';
-import type { Order, PaymentMethod } from '@/lib/orders';
+import { CHECKOUT_METHODS, calcShipping, getOnlinePaymentLabel, saveLastOrder } from '@/lib/orders';
+import type { OnlinePaymentMethod, Order, PaymentMethod } from '@/lib/orders';
 import { OrderSummary } from './OrderSummary';
 
 interface Values {
@@ -41,6 +41,11 @@ const SERVER_FIELD_MAP: Record<string, ErrorKey> = {
 // Ethiopian mobile numbers: 09xxxxxxxx, 07xxxxxxxx, +2519xxxxxxxx, +2517xxxxxxxx
 const PHONE_RE = /^(?:\+251|251|0)?[79]\d{8}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ONLINE_PAYMENT_OPTIONS: { value: OnlinePaymentMethod; description: string }[] = [
+  { value: 'telebirr', description: 'Continue securely with Telebirr.' },
+  { value: 'cbe_birr', description: 'Continue securely with CBE Birr.' },
+  { value: 'card', description: 'Pay with an eligible bank card.' },
+];
 
 function validate(values: Values, agreed: boolean, method: PaymentMethod): Errors {
   const errors: Errors = {};
@@ -101,6 +106,7 @@ export const CheckoutForm: React.FC = () => {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [method, setMethod] = useState<PaymentMethod>('cod');
+  const [onlinePaymentMethod, setOnlinePaymentMethod] = useState<OnlinePaymentMethod>('telebirr');
   const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<{ code: string; message: string } | null>(null);
@@ -135,6 +141,7 @@ export const CheckoutForm: React.FC = () => {
       customer: { fullName: values.fullName, phone: values.phone, email: values.email },
       address: { city: values.city, details: values.address, notes: values.notes },
       paymentMethod: method,
+      ...(method === 'chapa' ? { onlinePaymentMethod } : {}),
       items: cart.map((item) => ({ productId: String(item.id), quantity: item.quantity })),
     });
 
@@ -296,6 +303,45 @@ export const CheckoutForm: React.FC = () => {
               ))}
             </div>
           </fieldset>
+          {method === 'chapa' && (
+            <fieldset className="mt-5 rounded-xl border border-slate-200 p-4">
+              <legend className="px-2 text-sm font-bold text-slate-900">
+                Choose how you want to pay
+              </legend>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {ONLINE_PAYMENT_OPTIONS.map((option) => {
+                  const selected = onlinePaymentMethod === option.value;
+                  return (
+                    <label
+                      key={option.value}
+                      className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors focus-within:outline-2 focus-within:outline-emerald-600 ${
+                        selected
+                          ? 'border-emerald-600 bg-emerald-50'
+                          : 'border-slate-200 hover:border-emerald-400'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="online-payment-method"
+                        value={option.value}
+                        checked={selected}
+                        onChange={() => setOnlinePaymentMethod(option.value)}
+                        className="mt-1 h-4 w-4 accent-emerald-600"
+                      />
+                      <span>
+                        <span className="block text-sm font-bold text-slate-900">
+                          {getOnlinePaymentLabel(option.value)}
+                        </span>
+                        <span className="mt-1 block text-xs leading-5 text-slate-600">
+                          {option.description}
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )}
         </Section>
       </div>
 
@@ -361,7 +407,13 @@ export const CheckoutForm: React.FC = () => {
           className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-rose-500 py-4 text-sm font-bold text-white shadow-lg shadow-rose-200 transition-colors hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Lock size={16} aria-hidden="true" />
-          {submitting ? 'Placing order...' : 'Place Order'}
+          {submitting
+            ? method === 'chapa'
+              ? `Redirecting to ${getOnlinePaymentLabel(onlinePaymentMethod)}...`
+              : 'Placing order...'
+            : method === 'chapa'
+              ? `Pay with ${getOnlinePaymentLabel(onlinePaymentMethod)}`
+              : 'Place Order'}
         </button>
       </OrderSummary>
     </form>

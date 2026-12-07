@@ -23,7 +23,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   return (
     <>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-rose-100/60 bg-white shadow-sm transition-all duration-500 hover:shadow-xl">
+      <article className="uniform-card group relative flex h-[500px] w-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl">
         {/* Badges */}
         <div className="absolute left-3 top-3 z-10 flex flex-col gap-1">
           {product.isBestSeller && (
@@ -76,7 +76,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Details */}
         <div className="flex-1 p-5">
           <span className="text-xs font-semibold text-rose-500">{product.category}</span>
-          <h3 className="mt-1 line-clamp-1 text-base font-bold text-slate-800 transition-colors group-hover:text-rose-600">
+          <h3 className="uniform-card-title mt-1 line-clamp-1 text-base font-bold text-slate-800 transition-colors group-hover:text-emerald-600">
             <Link
               href={productHref(product)}
               className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500"
@@ -103,7 +103,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <button
               type="button"
               onClick={() => addToCart(product)}
-              className="flex cursor-pointer items-center gap-2 rounded-xl bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-600 transition-all duration-300 hover:bg-rose-500 hover:text-white"
+              className="flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 transition-all duration-300 hover:bg-emerald-600 hover:text-white"
             >
               <ShoppingBag size={16} aria-hidden="true" />
               Order Now

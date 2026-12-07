@@ -19,7 +19,7 @@ export default async function NewsPage() {
       {articles.length > 0 ? (
         <JournalFeed articles={articles} />
       ) : (
-        <p className="py-20 text-center text-slate-600">New articles are coming soon.</p>
+        <p className="py-20 text-center text-slate-600">No articles have been published yet.</p>
       )}
       <Newsletter />
     </>

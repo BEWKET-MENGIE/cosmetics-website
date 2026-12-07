@@ -85,6 +85,15 @@ export const testimonialSchema = z.object({
 
 export const testimonialToggleSchema = z.object({ isPublished: z.boolean() });
 
+export const paymentOptionSchema = z.object({
+  name: z.string().trim().min(2, 'Enter a payment name.').max(80, 'This is too long.'),
+  accountName: z.string().trim().min(2, 'Enter an account name.').max(120, 'This is too long.'),
+  accountNumber: z.string().trim().min(2, 'Enter an account number.').max(120, 'This is too long.'),
+  instructions: z.string().trim().max(1000, 'This is too long.').default(''),
+  sortOrder: z.number('Enter a sort order.').int('Use a whole number.').min(0).max(10000).default(0),
+  isEnabled: z.boolean(),
+});
+
 /** "2026-11-12" to a safe date (noon UTC, so no time zone can move it to another day). */
 export function parsePublishedDate(value: string): Date | null {
   const date = new Date(`${value}T12:00:00.000Z`);

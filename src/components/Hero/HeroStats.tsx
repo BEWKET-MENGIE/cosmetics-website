@@ -32,39 +32,37 @@ interface StatCounterProps extends Stat {
 }
 
 // ==========================================
-// STATISTICS DATA
-// Verify all figures before publishing.
+// Store-wide policies and thresholds shown as real values.
 // ==========================================
 
 const STATS: Stat[] = [
   {
     Icon: Users,
-    endValue: 50000,
-    suffix: '+',
-    label: 'Happy Customers',
-    description: 'Beauty lovers trust our products',
+    endValue: 30,
+    suffix: '-day',
+    label: 'Return Window',
+    description: 'Clear return policy',
   },
   {
     Icon: Sparkles,
-    endValue: 100,
-    suffix: '%',
-    label: 'Organic Ingredients',
-    description: 'Naturally inspired skincare',
+    endValue: 5000,
+    suffix: ' ETB',
+    label: 'Free Shipping',
+    description: 'For qualifying orders',
   },
   {
     Icon: Award,
-    endValue: 25,
-    suffix: '+',
-    label: 'Beauty Awards',
-    description: 'Recognized for quality',
+    endValue: 150,
+    suffix: ' ETB',
+    label: 'Standard Shipping',
+    description: 'Below the free-shipping threshold',
   },
   {
     Icon: Heart,
-    endValue: 99.4,
-    suffix: '%',
-    decimals: 1,
-    label: 'Customer Satisfaction',
-    description: 'Loved by our community',
+    endValue: 7,
+    suffix: '-day',
+    label: 'Support',
+    description: 'Available every week',
   },
 ];
 

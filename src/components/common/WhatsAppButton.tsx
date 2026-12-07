@@ -3,8 +3,7 @@
 import React from "react";
 
 export function WhatsAppButton() {
-  // Replace with your actual WhatsApp business number (include country code without '+' or '00')
-  const phoneNumber = "251900000000";
+  const phoneNumber = "251918410399";
   const message = encodeURIComponent(
     "Hello LUMIÈRE! I would like to know more about your cosmetics products.",
   );

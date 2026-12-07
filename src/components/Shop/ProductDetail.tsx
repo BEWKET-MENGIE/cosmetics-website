@@ -9,6 +9,7 @@ import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { FREE_SHIPPING_THRESHOLD } from '@/lib/constants';
 import { formatETB } from '@/lib/format';
+import { ProductUsageGuide } from '@/components/common/ProductUsageGuide';
 
 interface ProductDetailProps {
   product: Product;
@@ -129,6 +130,15 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
 
         {/* Details */}
         <div className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          <details className="group" name="product-info">
+            <summary className={SUMMARY_CLASS}>
+              How to use
+              <Plus size={16} aria-hidden="true" className="transition-transform group-open:rotate-45" />
+            </summary>
+            <div className="px-4 pb-4">
+              <ProductUsageGuide products={[{ name: product.name, category: product.category }]} compact />
+            </div>
+          </details>
           <details className="group" name="product-info">
             <summary className={SUMMARY_CLASS}>
               Shipping &amp; delivery

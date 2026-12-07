@@ -42,7 +42,7 @@ export const JournalFeed: React.FC<JournalFeedProps> = ({ articles }) => {
         <div
           role="group"
           aria-label="Filter articles by category"
-          className="-mx-4 mb-10 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+          className="sticky top-[82px] z-30 -mx-4 mb-10 flex gap-2 overflow-x-auto border-b border-slate-100 bg-white/95 px-4 py-3 backdrop-blur-md [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
         >
           {filters.map((filter) => {
             const selected = active === filter;

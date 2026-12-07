@@ -42,7 +42,10 @@ export const orderSchema = z.object({
     details: text(5, 300, 'Please enter your delivery address.'),
     notes: z.string().trim().max(500, 'This is too long.').default(''),
   }),
-  paymentMethod: z.enum(['cod', 'chapa']),
+  paymentMethod: z.enum(['cod', 'transfer', 'chapa']),
+  paymentOptionId: z.string().min(1).max(64).optional(),
+  paymentReference: z.string().trim().min(3).max(120).optional(),
+  onlinePaymentMethod: z.enum(['cbe_birr', 'telebirr', 'card']).optional(),
   // Only ids and quantities. Prices are never accepted from the browser.
   items: z
     .array(
@@ -53,9 +56,52 @@ export const orderSchema = z.object({
     )
     .min(1, 'Your bag is empty.')
     .max(30, 'Too many different items in one order.'),
-}).refine((data) => data.paymentMethod !== 'chapa' || data.customer.email !== '', {
-  message: 'Email is required to pay online.',
-  path: ['customer', 'email'],
+}).superRefine((data, ctx) => {
+  if (data.paymentMethod === 'chapa') {
+    if (!data.customer.email) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Email is required to pay online.',
+        path: ['customer', 'email'],
+      });
+    }
+    if (!data.onlinePaymentMethod) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Choose how you want to pay online.',
+        path: ['onlinePaymentMethod'],
+      });
+    }
+  } else if (data.onlinePaymentMethod) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Online payment choices are only available for Chapa.',
+      path: ['onlinePaymentMethod'],
+    });
+  }
+
+  if (data.paymentMethod === 'transfer') {
+    if (!data.paymentOptionId) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Choose a payment method.',
+        path: ['paymentOptionId'],
+      });
+    }
+    if (!data.paymentReference) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Enter the transaction reference.',
+        path: ['paymentReference'],
+      });
+    }
+  } else if (data.paymentOptionId || data.paymentReference) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Transfer details are only available for bank transfers.',
+      path: data.paymentOptionId ? ['paymentOptionId'] : ['paymentReference'],
+    });
+  }
 });
 
 export const newsletterSchema = z.object({

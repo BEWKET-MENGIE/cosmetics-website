@@ -9,10 +9,11 @@ import { getCategories } from '@/server/catalog';
 interface CategorySectionProps {
   /** Show only the first N categories (e.g. 4 on the home page). */
   limit?: number;
+  categories?: Awaited<ReturnType<typeof getCategories>>;
 }
 
-export async function CategorySection({ limit }: CategorySectionProps) {
-  const all = await getCategories();
+export async function CategorySection({ limit, categories: prefetched }: CategorySectionProps) {
+  const all = prefetched ?? await getCategories();
   const categories = limit ? all.slice(0, limit) : all;
 
   return (
@@ -25,7 +26,7 @@ export async function CategorySection({ limit }: CategorySectionProps) {
             <li key={category.slug}>
               <Link
                 href={categoryHref(category.slug)}
-                className="group relative block h-80 overflow-hidden rounded-2xl bg-slate-900 shadow-sm transition-all duration-500 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500"
+                className="uniform-card group relative block h-80 overflow-hidden rounded-2xl bg-slate-900 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
               >
                 <Image
                   src={category.image}
@@ -36,11 +37,11 @@ export async function CategorySection({ limit }: CategorySectionProps) {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" />
 
-                <div className="absolute bottom-6 left-6 right-6 text-white">
+                <div className="absolute bottom-6 left-6 right-6 text-center text-white">
                   <span className="text-xs font-medium text-rose-200">
                     {formatProductCount(category.productCount)}
                   </span>
-                  <h3 className="mt-1 text-xl font-bold transition-colors group-hover:text-rose-200">
+                  <h3 className="uniform-card-title mt-1 text-xl font-bold transition-colors group-hover:text-emerald-200">
                     {category.name}
                   </h3>
                   {/* Always visible on touch screens; revealed on hover/focus from lg up */}

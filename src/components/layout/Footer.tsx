@@ -1,7 +1,7 @@
 // src/components/layout/Footer.tsx
 import React from 'react';
 import Link from 'next/link';
-import { Heart, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { LEGAL_PAGES } from '@/data/legal';
 import { SITE } from '@/lib/site';
 import { CopyrightYear } from './CopyrightYear';
@@ -94,10 +94,7 @@ export const Footer: React.FC = () => {
         <p>
           © <CopyrightYear /> {SITE.name} Cosmetics. All rights reserved.
         </p>
-        <p className="flex items-center gap-1">
-          Crafted with <Heart size={14} className="fill-rose-500 text-rose-500" aria-hidden="true" /> for
-          Luxury Beauty
-        </p>
+        <p>Secure shopping • Ethiopia-wide delivery</p>
       </div>
     </footer>
   );

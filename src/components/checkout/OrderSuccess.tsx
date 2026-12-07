@@ -8,6 +8,7 @@ import { PAYMENT_METHODS, loadLastOrder } from '@/lib/orders';
 import type { Order } from '@/lib/orders';
 import { formatDate } from '@/lib/date';
 import { OrderSummary } from './OrderSummary';
+import { ProductUsageGuide } from '@/components/common/ProductUsageGuide';
 
 const NEXT_STEPS = [
   { Icon: PhoneCall, title: 'We confirm', text: 'We contact you to confirm your order and payment.' },
@@ -115,6 +116,10 @@ export const OrderSuccess: React.FC = () => {
           shipping={order.shipping}
           total={order.total}
         />
+      </div>
+
+      <div className="mt-8">
+        <ProductUsageGuide products={order.items.map((item) => ({ name: item.name }))} />
       </div>
 
       <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

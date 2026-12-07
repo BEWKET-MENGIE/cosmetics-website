@@ -9,6 +9,7 @@ import { formatETB } from '@/lib/format';
 import { PAYMENT_METHODS } from '@/lib/orders';
 import type { Order } from '@/lib/orders';
 import { postJson } from '@/lib/api';
+import { ProductUsageGuide } from '@/components/common/ProductUsageGuide';
 
 const STATUS_STYLES: Record<string, string> = {
   pending: 'bg-amber-100 text-amber-800',
@@ -107,6 +108,13 @@ export const OrderList: React.FC<OrderListProps> = ({ orders }) => {
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-5">
+                  <ProductUsageGuide
+                    products={order.items.map((item) => ({ name: item.name }))}
+                    compact
+                  />
+                </div>
 
                 <dl className="mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
                   <div>

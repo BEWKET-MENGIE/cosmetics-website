@@ -14,12 +14,13 @@ interface StartParams {
   fullName: string;
   phone: string;
   email: string;
+  paymentOption?: import('@/lib/orders').OnlinePaymentMethod;
 }
 
 const makeTxRef = (number: string) => `${number}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 
 /** Creates a fresh payment attempt for an order and returns the page to pay on. */
-export async function startOnlinePayment({ number, total, fullName, phone, email }: StartParams): Promise<string> {
+export async function startOnlinePayment({ number, total, fullName, phone, email, paymentOption }: StartParams): Promise<string> {
   const txRef = makeTxRef(number);
   // Saved first, so a payment that completes always matches an order
   await db.order.update({ where: { number }, data: { paymentRef: txRef } });
@@ -36,6 +37,7 @@ export async function startOnlinePayment({ number, total, fullName, phone, email
     returnUrl: `${SITE_URL}/checkout/return?ref=${encodeURIComponent(number)}`,
     title: 'LUMIERE',
     description: `Order ${number}`,
+    paymentOption,
   });
 }
 

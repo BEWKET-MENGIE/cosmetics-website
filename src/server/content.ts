@@ -1,7 +1,11 @@
 // src/server/content.ts
 import { db } from '@/lib/db';
+import { cacheLife, cacheTag } from 'next/cache';
 
 export async function getAllProductSlugs() {
+  'use cache';
+  cacheLife('hours');
+  cacheTag('products');
   const products = await db.product.findMany({
     where: { isActive: true },
     select: { slug: true },
@@ -10,6 +14,9 @@ export async function getAllProductSlugs() {
 }
 
 export async function getAllArticleSlugs() {
+  'use cache';
+  cacheLife('hours');
+  cacheTag('articles');
   const articles = await db.article.findMany({
     where: { isPublished: true },
     select: { slug: true },
@@ -18,6 +25,9 @@ export async function getAllArticleSlugs() {
 }
 
 export async function getArticles() {
+  'use cache';
+  cacheLife('hours');
+  cacheTag('articles');
   const articles = await db.article.findMany({
     where: { isPublished: true },
     orderBy: { publishedAt: 'desc' },
@@ -34,6 +44,9 @@ export async function getArticles() {
 }
 
 export async function getArticleBySlug(slug: string) {
+  'use cache';
+  cacheLife('hours');
+  cacheTag('articles');
   const article = await db.article.findUnique({
     where: { slug },
   });
@@ -52,6 +65,9 @@ export async function getArticleBySlug(slug: string) {
 }
 
 export async function getTestimonials(limit?: number) {
+  'use cache';
+  cacheLife('hours');
+  cacheTag('testimonials');
   return await db.testimonial.findMany({
     where: { isPublished: true },
     orderBy: { createdAt: 'desc' },

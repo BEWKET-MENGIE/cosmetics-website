@@ -11,7 +11,7 @@ const requireVerification =
   process.env.NODE_ENV === 'production' || process.env.REQUIRE_EMAIL_VERIFICATION === 'true';
 
 export const auth = betterAuth({
-  database: prismaAdapter(db, { provider: 'sqlite' }),
+  database: prismaAdapter(db, { provider: 'postgresql' }),
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: requireVerification,

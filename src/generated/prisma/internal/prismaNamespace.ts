@@ -400,6 +400,7 @@ export const ModelName = {
   Category: 'Category',
   Product: 'Product',
   Order: 'Order',
+  PaymentOption: 'PaymentOption',
   OrderItem: 'OrderItem',
   Article: 'Article',
   Testimonial: 'Testimonial',
@@ -424,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "product" | "order" | "orderItem" | "article" | "testimonial" | "subscriber" | "contactMessage" | "user" | "session" | "account" | "verification"
+    modelProps: "category" | "product" | "order" | "paymentOption" | "orderItem" | "article" | "testimonial" | "subscriber" | "contactMessage" | "user" | "session" | "account" | "verification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -647,6 +648,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.OrderCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.OrderCountAggregateOutputType> | number
+        }
+      }
+    }
+    PaymentOption: {
+      payload: Prisma.$PaymentOptionPayload<ExtArgs>
+      fields: Prisma.PaymentOptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PaymentOptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PaymentOptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload>
+        }
+        findFirst: {
+          args: Prisma.PaymentOptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PaymentOptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload>
+        }
+        findMany: {
+          args: Prisma.PaymentOptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload>[]
+        }
+        create: {
+          args: Prisma.PaymentOptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload>
+        }
+        createMany: {
+          args: Prisma.PaymentOptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PaymentOptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload>[]
+        }
+        delete: {
+          args: Prisma.PaymentOptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload>
+        }
+        update: {
+          args: Prisma.PaymentOptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PaymentOptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PaymentOptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PaymentOptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PaymentOptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentOptionPayload>
+        }
+        aggregate: {
+          args: Prisma.PaymentOptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePaymentOption>
+        }
+        groupBy: {
+          args: Prisma.PaymentOptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentOptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PaymentOptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentOptionCountAggregateOutputType> | number
         }
       }
     }
@@ -1346,6 +1421,9 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
  */
 
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
+  ReadUncommitted: 'ReadUncommitted',
+  ReadCommitted: 'ReadCommitted',
+  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 } as const)
 
@@ -1391,6 +1469,14 @@ export const OrderScalarFieldEnum = {
   number: 'number',
   status: 'status',
   paymentMethod: 'paymentMethod',
+  paymentMethodLabel: 'paymentMethodLabel',
+  paymentAccountName: 'paymentAccountName',
+  paymentAccountNumber: 'paymentAccountNumber',
+  paymentInstructions: 'paymentInstructions',
+  paymentOptionId: 'paymentOptionId',
+  customerPaymentReference: 'customerPaymentReference',
+  paymentReceiptPath: 'paymentReceiptPath',
+  paymentReceiptContentType: 'paymentReceiptContentType',
   paymentStatus: 'paymentStatus',
   paymentRef: 'paymentRef',
   subtotal: 'subtotal',
@@ -1407,6 +1493,21 @@ export const OrderScalarFieldEnum = {
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const PaymentOptionScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  accountName: 'accountName',
+  accountNumber: 'accountNumber',
+  instructions: 'instructions',
+  sortOrder: 'sortOrder',
+  isEnabled: 'isEnabled',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentOptionScalarFieldEnum = (typeof PaymentOptionScalarFieldEnum)[keyof typeof PaymentOptionScalarFieldEnum]
 
 
 export const OrderItemScalarFieldEnum = {
@@ -1545,6 +1646,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
 export const NullsOrder = {
   first: 'first',
   last: 'last'
@@ -1567,6 +1676,13 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
 
 
 /**
+ * Reference to a field of type 'String[]'
+ */
+export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -1574,9 +1690,23 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
 
 
 /**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -1591,6 +1721,13 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+/**
+ * Reference to a field of type 'DateTime[]'
+ */
+export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 /**
@@ -1747,6 +1884,7 @@ export type GlobalOmitConfig = {
   category?: Prisma.CategoryOmit
   product?: Prisma.ProductOmit
   order?: Prisma.OrderOmit
+  paymentOption?: Prisma.PaymentOptionOmit
   orderItem?: Prisma.OrderItemOmit
   article?: Prisma.ArticleOmit
   testimonial?: Prisma.TestimonialOmit

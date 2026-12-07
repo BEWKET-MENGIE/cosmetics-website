@@ -11,6 +11,7 @@
 export type * from './models/Category'
 export type * from './models/Product'
 export type * from './models/Order'
+export type * from './models/PaymentOption'
 export type * from './models/OrderItem'
 export type * from './models/Article'
 export type * from './models/Testimonial'
