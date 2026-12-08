@@ -55,6 +55,7 @@ export default async function AdminOrdersPage({ searchParams }: OrdersPageProps)
         total: true,
         status: true,
         paymentMethod: true,
+        paymentMethodLabel: true,
         paymentStatus: true,
         _count: { select: { items: true } },
       },
@@ -135,7 +136,9 @@ export default async function AdminOrdersPage({ searchParams }: OrdersPageProps)
                   <td className={TD}>{order._count.items}</td>
                   <td className={TD}>{formatETB(order.total)}</td>
                   <td className={TD}>
-                    <p className="mb-1 text-xs uppercase text-slate-500">{order.paymentMethod}</p>
+                    <p className="mb-1 text-xs uppercase text-slate-500">
+                      {order.paymentMethodLabel ?? order.paymentMethod}
+                    </p>
                     <StatusBadge status={order.paymentStatus} />
                   </td>
                   <td className={TD}>

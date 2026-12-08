@@ -1,14 +1,14 @@
 // src/components/checkout/CheckoutForm.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Lock, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { Button } from '@/components/ui/Button';
 import { Field, SelectField, TextAreaField } from '@/components/ui/FormField';
-import { postJson } from '@/lib/api';
+import { getJson, postJson } from '@/lib/api';
 import { ETHIOPIAN_CITIES } from '@/lib/constants';
 import { CHECKOUT_METHODS, calcShipping, getOnlinePaymentLabel, saveLastOrder } from '@/lib/orders';
 import type { OnlinePaymentMethod, Order, PaymentMethod } from '@/lib/orders';
@@ -23,11 +23,19 @@ interface Values {
   notes: string;
 }
 
-type ErrorKey = 'fullName' | 'phone' | 'email' | 'city' | 'address' | 'terms';
+type ErrorKey = 'fullName' | 'phone' | 'email' | 'city' | 'address' | 'paymentOption' | 'terms';
 type Errors = Partial<Record<ErrorKey, string>>;
 
+interface TransferPaymentOption {
+  id: string;
+  name: string;
+  accountName: string;
+  accountNumber: string;
+  instructions: string;
+}
+
 const EMPTY: Values = { fullName: '', phone: '', email: '', city: '', address: '', notes: '' };
-const FIELD_ORDER: ErrorKey[] = ['fullName', 'phone', 'email', 'city', 'address', 'terms'];
+const FIELD_ORDER: ErrorKey[] = ['fullName', 'phone', 'email', 'city', 'address', 'paymentOption', 'terms'];
 
 // Which form field each server error belongs to
 const SERVER_FIELD_MAP: Record<string, ErrorKey> = {
@@ -36,6 +44,7 @@ const SERVER_FIELD_MAP: Record<string, ErrorKey> = {
   'customer.email': 'email',
   'address.city': 'city',
   'address.details': 'address',
+  paymentOptionId: 'paymentOption',
 };
 
 // Ethiopian mobile numbers: 09xxxxxxxx, 07xxxxxxxx, +2519xxxxxxxx, +2517xxxxxxxx
@@ -47,7 +56,12 @@ const ONLINE_PAYMENT_OPTIONS: { value: OnlinePaymentMethod; description: string 
   { value: 'card', description: 'Pay with an eligible bank card.' },
 ];
 
-function validate(values: Values, agreed: boolean, method: PaymentMethod): Errors {
+function validate(
+  values: Values,
+  agreed: boolean,
+  method: PaymentMethod,
+  paymentOptionId: string,
+): Errors {
   const errors: Errors = {};
   if (values.fullName.trim().length < 2) errors.fullName = 'Please enter your full name.';
   if (!PHONE_RE.test(values.phone.replace(/[\s-]/g, ''))) {
@@ -55,11 +69,13 @@ function validate(values: Values, agreed: boolean, method: PaymentMethod): Error
   }
   if (!values.email.trim()) {
     if (method === 'chapa') errors.email = 'Email is required to pay online.';
+    if (method === 'transfer') errors.email = 'Email is required to receive payment details.';
   } else if (!EMAIL_RE.test(values.email.trim())) {
     errors.email = 'Enter a valid email address.';
   }
   if (!values.city) errors.city = 'Please choose your city.';
   if (values.address.trim().length < 5) errors.address = 'Please enter your delivery address.';
+  if (method === 'transfer' && !paymentOptionId) errors.paymentOption = 'Choose a transfer account.';
   if (!agreed) errors.terms = 'Please accept the terms to continue.';
   return errors;
 }
@@ -106,6 +122,10 @@ export const CheckoutForm: React.FC = () => {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [method, setMethod] = useState<PaymentMethod>('cod');
+  const [paymentOptionId, setPaymentOptionId] = useState('');
+  const [paymentOptions, setPaymentOptions] = useState<TransferPaymentOption[]>([]);
+  const [paymentOptionsLoading, setPaymentOptionsLoading] = useState(true);
+  const [paymentOptionsError, setPaymentOptionsError] = useState<string | null>(null);
   const [onlinePaymentMethod, setOnlinePaymentMethod] = useState<OnlinePaymentMethod>('telebirr');
   const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -114,6 +134,28 @@ export const CheckoutForm: React.FC = () => {
   // These two are only for showing the summary. The server recalculates everything.
   const shipping = calcShipping(subtotal);
   const total = subtotal + shipping;
+  const selectedPaymentOption = paymentOptions.find((option) => option.id === paymentOptionId);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadPaymentOptions = async () => {
+      const result = await getJson<{ options: TransferPaymentOption[] }>('/api/payment-options');
+      if (!active) return;
+
+      setPaymentOptionsLoading(false);
+      if (!result.ok) {
+        setPaymentOptionsError(result.error);
+        return;
+      }
+      setPaymentOptions(result.data.options);
+    };
+
+    void loadPaymentOptions();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const onChange =
     (key: keyof Values) =>
@@ -126,7 +168,7 @@ export const CheckoutForm: React.FC = () => {
     e.preventDefault();
     setServerError(null);
 
-    const found = validate(values, agreed, method);
+    const found = validate(values, agreed, method, paymentOptionId);
     setErrors(found);
 
     const firstError = FIELD_ORDER.find((key) => found[key]);
@@ -141,6 +183,7 @@ export const CheckoutForm: React.FC = () => {
       customer: { fullName: values.fullName, phone: values.phone, email: values.email },
       address: { city: values.city, details: values.address, notes: values.notes },
       paymentMethod: method,
+      ...(method === 'transfer' ? { paymentOptionId } : {}),
       ...(method === 'chapa' ? { onlinePaymentMethod } : {}),
       items: cart.map((item) => ({ productId: String(item.id), quantity: item.quantity })),
     });
@@ -227,13 +270,20 @@ export const CheckoutForm: React.FC = () => {
             />
             <Field
               id="checkout-email"
-              label={method === 'chapa' ? 'Email' : 'Email (optional)'}
-              required={method === 'chapa'}
+              label={
+                method === 'transfer'
+                  ? 'Email for payment details'
+                  : method === 'chapa'
+                    ? 'Email'
+                    : 'Email (optional)'
+              }
+              required={method === 'chapa' || method === 'transfer'}
               type="email"
               autoComplete="email"
               value={values.email}
               onChange={onChange('email')}
               error={errors.email}
+              hint={method === 'transfer' ? 'We will send the account details to this address after you place your order.' : undefined}
             />
           </div>
         </Section>
@@ -279,7 +329,12 @@ export const CheckoutForm: React.FC = () => {
         </Section>
 
         <Section step={3} title="Payment">
-          <fieldset>
+          <fieldset
+            id="checkout-paymentOption"
+            tabIndex={-1}
+            aria-invalid={errors.paymentOption ? true : undefined}
+            aria-describedby={errors.paymentOption ? 'checkout-paymentOption-error' : undefined}
+          >
             <legend className="sr-only">Payment method</legend>
             <div className="space-y-3">
               {CHECKOUT_METHODS.map((option) => (
@@ -301,8 +356,71 @@ export const CheckoutForm: React.FC = () => {
                   </span>
                 </label>
               ))}
+              {paymentOptions.map((option) => {
+                const selected = method === 'transfer' && paymentOptionId === option.id;
+                return (
+                  <label
+                    key={option.id}
+                    className="flex cursor-pointer items-start gap-4 rounded-xl border border-slate-200 p-4 transition-colors hover:border-rose-300 has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-rose-500"
+                  >
+                    <input
+                      type="radio"
+                      name="payment"
+                      value={option.id}
+                      checked={selected}
+                      onChange={() => {
+                        setMethod('transfer');
+                        setPaymentOptionId(option.id);
+                        setErrors((previous) => ({ ...previous, paymentOption: undefined }));
+                      }}
+                      className="mt-1 h-4 w-4 accent-rose-500"
+                    />
+                    <span>
+                      <span className="block text-sm font-bold text-slate-900">{option.name}</span>
+                      <span className="mt-0.5 block text-xs text-slate-600">Pay by bank transfer</span>
+                    </span>
+                  </label>
+                );
+              })}
             </div>
+            {paymentOptionsLoading && (
+              <p role="status" className="mt-3 text-sm text-slate-500">Loading transfer methods...</p>
+            )}
+            {paymentOptionsError && (
+              <p role="alert" className="mt-3 text-sm text-rose-700">
+                Transfer methods could not be loaded: {paymentOptionsError}
+              </p>
+            )}
+            {!paymentOptionsLoading && !paymentOptionsError && paymentOptions.length === 0 && (
+              <p className="mt-3 text-sm text-slate-500">No bank-transfer accounts are currently available.</p>
+            )}
+            {errors.paymentOption && (
+              <p id="checkout-paymentOption-error" role="alert" className="mt-2 text-sm text-rose-700">
+                {errors.paymentOption}
+              </p>
+            )}
           </fieldset>
+          {method === 'transfer' && selectedPaymentOption && (
+            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm">
+              <p className="font-semibold text-slate-900">Transfer account details</p>
+              <dl className="mt-2 space-y-1 text-slate-700">
+                <div>
+                  <dt className="inline font-semibold">Account holder: </dt>
+                  <dd className="inline">{selectedPaymentOption.accountName}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold">Account number: </dt>
+                  <dd className="inline">{selectedPaymentOption.accountNumber}</dd>
+                </div>
+              </dl>
+              {selectedPaymentOption.instructions && (
+                <p className="mt-2 whitespace-pre-line text-slate-700">{selectedPaymentOption.instructions}</p>
+              )}
+              <p className="mt-2 text-xs text-slate-600">
+                These details and your order reference will also be emailed to you.
+              </p>
+            </div>
+          )}
           {method === 'chapa' && (
             <fieldset className="mt-5 rounded-xl border border-slate-200 p-4">
               <legend className="px-2 text-sm font-bold text-slate-900">

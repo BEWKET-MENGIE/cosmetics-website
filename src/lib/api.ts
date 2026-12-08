@@ -11,15 +11,19 @@ export interface ApiFailure {
 export type ApiResult<T> = { ok: true; data: T } | ApiFailure;
 
 export async function requestJson<T>(
-  method: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
+  method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE',
   url: string,
-  body: unknown,
+  body?: unknown,
 ): Promise<ApiResult<T>> {
   try {
     const response = await fetch(url, {
       method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      ...(method === 'GET'
+        ? {}
+        : {
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          }),
     });
     const data: unknown = await response.json().catch(() => null);
 
@@ -46,3 +50,4 @@ export async function requestJson<T>(
 
 export const postJson = <T>(url: string, body: unknown) => requestJson<T>('POST', url, body);
 export const patchJson = <T>(url: string, body: unknown) => requestJson<T>('PATCH', url, body);
+export const getJson = <T>(url: string) => requestJson<T>('GET', url);

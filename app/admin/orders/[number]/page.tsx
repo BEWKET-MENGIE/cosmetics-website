@@ -22,6 +22,7 @@ export default async function AdminOrderPage({ params }: OrderPageProps) {
   if (!order) notFound();
 
   const payment = PAYMENT_METHODS.find((method) => method.value === order.paymentMethod);
+  const paymentLabel = order.paymentMethodLabel ?? payment?.label ?? order.paymentMethod;
   const detail = 'text-sm text-slate-900';
   const label = 'text-xs font-bold uppercase tracking-wider text-slate-500';
 
@@ -100,7 +101,7 @@ export default async function AdminOrderPage({ params }: OrderPageProps) {
             </div>
             <div>
               <dt className={label}>Payment method</dt>
-              <dd className={detail}>{payment?.label ?? order.paymentMethod}</dd>
+              <dd className={detail}>{paymentLabel}</dd>
             </div>
             {order.paymentRef && (
               <div>

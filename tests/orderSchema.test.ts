@@ -14,23 +14,35 @@ const checkout = {
 };
 
 describe('manual transfer checkout validation', () => {
-  it('requires an enabled-method id and transaction reference for transfers', () => {
+  it('requires an account option for transfers', () => {
     const result = orderSchema.safeParse({ ...checkout, paymentMethod: 'transfer' });
     assert.equal(result.success, false);
     if (!result.success) {
-      assert.deepEqual(
-        result.error.issues.map((issue) => issue.path.join('.')).sort(),
-        ['paymentOptionId', 'paymentReference'],
-      );
+      assert.deepEqual(result.error.issues.map((issue) => issue.path.join('.')).sort(), [
+        'customer.email',
+        'paymentOptionId',
+      ]);
     }
   });
 
-  it('accepts a transfer with its reference and method id', () => {
+  it('requires an email address so transfer instructions can be delivered', () => {
     const result = orderSchema.safeParse({
       ...checkout,
       paymentMethod: 'transfer',
       paymentOptionId: 'method-123',
-      paymentReference: 'TX-123456',
+    });
+    assert.equal(result.success, false);
+    if (!result.success) {
+      assert.deepEqual(result.error.issues.map((issue) => issue.path.join('.')), ['customer.email']);
+    }
+  });
+
+  it('accepts an account option without requiring a transfer reference up front', () => {
+    const result = orderSchema.safeParse({
+      ...checkout,
+      customer: { ...checkout.customer, email: 'customer@example.com' },
+      paymentMethod: 'transfer',
+      paymentOptionId: 'method-123',
     });
     assert.equal(result.success, true);
   });

@@ -1,7 +1,7 @@
 // src/lib/orders.ts
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from '@/lib/constants';
 
-export type PaymentMethod = 'cod' | 'telebirr' | 'cbe' | 'chapa';
+export type PaymentMethod = 'cod' | 'transfer' | 'telebirr' | 'cbe' | 'chapa';
 
 export type OnlinePaymentMethod = 'cbe_birr' | 'telebirr' | 'card';
 
@@ -9,6 +9,11 @@ export const MAX_PAYMENT_RECEIPT_BYTES = 3 * 1024 * 1024;
 
 export const PAYMENT_METHODS: { value: PaymentMethod; label: string; description: string }[] = [
   { value: 'cod', label: 'Cash on delivery', description: 'Pay in cash when your order arrives.' },
+  {
+    value: 'transfer',
+    label: 'Bank transfer',
+    description: 'Choose a transfer account and receive its details by email.',
+  },
   {
     value: 'telebirr',
     label: 'Telebirr',
@@ -26,7 +31,7 @@ export const PAYMENT_METHODS: { value: PaymentMethod; label: string; description
   },
 ];
 
-/** The options customers can choose today. Telebirr and CBE are paid through Chapa. */
+/** Fixed methods shown in checkout; transfer options are loaded from enabled payment accounts. */
 export const CHECKOUT_METHODS = PAYMENT_METHODS.filter(
   (method) => method.value === 'cod' || method.value === 'chapa',
 );
@@ -75,6 +80,10 @@ export interface Order {
   customer: { fullName: string; phone: string; email: string };
   address: { city: string; details: string; notes: string };
   paymentMethod: PaymentMethod;
+  paymentMethodLabel?: string | null;
+  paymentAccountName?: string | null;
+  paymentAccountNumber?: string | null;
+  paymentInstructions?: string | null;
   /** Set by the server: pending | paid | shipped | delivered | cancelled */
   status?: string;
   /** Set by the server: unpaid | paid | failed | refunded */

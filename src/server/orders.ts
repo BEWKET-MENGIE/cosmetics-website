@@ -6,6 +6,10 @@ interface OrderRow {
   number: string;
   status: string;
   paymentMethod: string;
+  paymentMethodLabel: string | null;
+  paymentAccountName: string | null;
+  paymentAccountNumber: string | null;
+  paymentInstructions: string | null;
   paymentStatus: string;
   createdAt: Date;
   subtotal: number;
@@ -42,5 +46,9 @@ export function toClientOrder(row: OrderRow): Order {
     customer: { fullName: row.fullName, phone: row.phone, email: row.email ?? '' },
     address: { city: row.city, details: row.address, notes: row.notes ?? '' },
     paymentMethod: isPaymentMethod(row.paymentMethod) ? row.paymentMethod : 'cod',
+    paymentMethodLabel: row.paymentMethodLabel,
+    paymentAccountName: row.paymentAccountName,
+    paymentAccountNumber: row.paymentAccountNumber,
+    paymentInstructions: row.paymentInstructions,
   };
 }
