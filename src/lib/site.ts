@@ -1,6 +1,6 @@
 // src/lib/site.ts
 
-export type SocialPlatform = 'instagram' | 'facebook' | 'x';
+export type SocialPlatform = 'instagram' | 'facebook' | 'tiktok' | 'x';
 
 export interface SocialLink {
   platform: SocialPlatform;
@@ -49,7 +49,7 @@ export const SITE: SiteConfig = {
       accountNumber: '1000 0000 0000 0',
     },
   },
-  // Keep this empty until official brand profiles are available.
+  // Add official brand profiles when their URLs are provided.
   socials: [],
 };
 
