@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) add attributes to <body> */}
       <body
         suppressHydrationWarning
-        className="flex min-h-screen flex-col bg-[#F8F2E9] font-sans text-[#18352B] antialiased"
+        className="flex min-h-screen flex-col bg-[var(--background)] font-sans text-[var(--foreground)] antialiased"
       >
         {/* Keyboard users: first Tab press reveals this link */}
         <a
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <WishlistProvider>
               {/* The Navbar reads the current path, so it sits in Suspense. The fallback matches its look. */}
               <Suspense
-                fallback={<div aria-hidden="true" className="h-20 border-b border-white/10 bg-neutral-950" />}
+                fallback={<div aria-hidden="true" className="h-20 bg-[#F8F2E9]" />}
               >
                 <Navbar />
               </Suspense>
