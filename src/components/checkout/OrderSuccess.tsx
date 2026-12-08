@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { PAYMENT_METHODS, loadLastOrder } from '@/lib/orders';
 import type { Order } from '@/lib/orders';
 import { formatDate } from '@/lib/date';
+import { SITE } from '@/lib/site';
 import { OrderSummary } from './OrderSummary';
 import { ProductUsageGuide } from '@/components/common/ProductUsageGuide';
 
@@ -43,6 +44,7 @@ export const OrderSuccess: React.FC = () => {
   }
 
   const payment = PAYMENT_METHODS.find((p) => p.value === order.paymentMethod);
+  const paymentLabel = order.paymentMethodLabel ?? payment?.label ?? order.paymentMethod;
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -99,15 +101,44 @@ export const OrderSuccess: React.FC = () => {
             <div>
               <dt className="font-semibold text-slate-500">Payment</dt>
               <dd className="text-slate-900">
-                {payment?.label ?? order.paymentMethod}
+                {paymentLabel}
                 {order.paymentStatus === 'paid' ? (
                   <p className="mt-2 text-sm font-semibold text-emerald-600">Payment received. Thank you!</p>
                 ) : order.paymentMethod === 'cod' ? (
                   <p className="mt-2 text-sm font-semibold text-slate-600">You will pay in cash when your order arrives.</p>
+                ) : order.paymentMethod === 'transfer' ? (
+                  <p className="mt-2 text-sm text-slate-600">Complete the transfer using the account details below. We have also emailed them to you.</p>
                 ) : null}
               </dd>
             </div>
           </dl>
+          {order.paymentMethod === 'transfer' && order.paymentStatus !== 'paid' && (
+            <div className="mt-5 rounded-xl bg-slate-50 p-4 text-sm">
+              <h3 className="font-semibold text-slate-900">Transfer account details</h3>
+              {order.paymentAccountName && order.paymentAccountNumber ? (
+                <div>
+                  <dl className="mt-2 space-y-1">
+                    <div>
+                      <dt className="inline font-semibold text-slate-700">Account holder: </dt>
+                      <dd className="inline text-slate-600">{order.paymentAccountName}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-semibold text-slate-700">Account number: </dt>
+                      <dd className="inline text-slate-600">{order.paymentAccountNumber}</dd>
+                    </div>
+                  </dl>
+                  {order.paymentInstructions && (
+                    <p className="mt-2 whitespace-pre-line text-slate-600">{order.paymentInstructions}</p>
+                  )}
+                  <p className="pt-2 text-xs text-slate-500">Use order {order.id} as your payment reference.</p>
+                </div>
+              ) : (
+                <p className="mt-2 text-slate-600">
+                  Check your email for payment instructions or contact {SITE.contact.email}.
+                </p>
+              )}
+            </div>
+          )}
         </section>
 
         <OrderSummary

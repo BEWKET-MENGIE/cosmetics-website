@@ -76,19 +76,51 @@ function orderText(order: Order): string {
 }
 
 const paymentLabel = (order: Order) =>
-  PAYMENT_METHODS.find((method) => method.value === order.paymentMethod)?.label ?? order.paymentMethod;
+  order.paymentMethodLabel ??
+  PAYMENT_METHODS.find((method) => method.value === order.paymentMethod)?.label ??
+  order.paymentMethod;
 
 const returnUrl = (order: Order) => `${SITE_URL}/checkout/return?ref=${encodeURIComponent(order.id)}`;
+
+function transferPaymentContent(order: Order): { html: string; text: string } {
+  if (!order.paymentAccountName || !order.paymentAccountNumber) {
+    const warning = `Payment account details are unavailable. Please contact ${SITE.contact.email} before transferring.`;
+    return { html: p(`<strong>${escapeHtml(warning)}</strong>`), text: warning };
+  }
+
+  const instructions = order.paymentInstructions?.trim();
+  const lines = [
+    `Account holder: ${order.paymentAccountName}`,
+    `Account number: ${order.paymentAccountNumber}`,
+    `Payment reference: ${order.id}`,
+    ...(instructions ? [`Instructions: ${instructions}`] : []),
+  ];
+  const htmlLines = [
+    `<strong>Account holder:</strong> ${escapeHtml(order.paymentAccountName)}`,
+    `<strong>Account number:</strong> ${escapeHtml(order.paymentAccountNumber)}`,
+    `<strong>Payment reference:</strong> ${escapeHtml(order.id)}`,
+    ...(instructions ? [`<strong>Instructions:</strong> ${escapeHtml(instructions)}`] : []),
+  ];
+
+  return {
+    html: `<div style="margin:20px 0;padding:16px;border-radius:12px;background:#f8fafc"><p style="margin:0 0 8px;font-size:15px;font-weight:bold">Transfer to ${escapeHtml(order.paymentMethodLabel ?? 'this account')}</p><p style="margin:0;font-size:14px;line-height:1.7;white-space:pre-line">${htmlLines.join('<br>')}</p></div>`,
+    text: `Bank transfer details:\n${lines.join('\n')}`,
+  };
+}
 
 // ----------------------------------------------------------------- templates
 export function orderReceivedEmail(order: Order): EmailContent {
   const online = order.paymentMethod === 'chapa';
+  const transfer = order.paymentMethod === 'transfer';
   const paid = order.paymentStatus === 'paid';
+  const transferContent = transfer && !paid ? transferPaymentContent(order) : null;
   const paymentNote = paid
     ? 'We have received your payment. Thank you!'
     : online
       ? 'Your payment is still pending. Please complete it so we can process your order.'
-      : 'You will pay in cash when your order arrives.';
+      : transfer
+        ? `Please transfer ${money(order.total)} using the account details below. We will process your order after confirming payment.`
+        : 'You will pay in cash when your order arrives.';
 
   const body =
     h1('Thank you for your order!') +
@@ -96,6 +128,7 @@ export function orderReceivedEmail(order: Order): EmailContent {
     orderTable(order) +
     p(`<strong>Delivery to:</strong> ${escapeHtml(order.address.details)}, ${escapeHtml(order.address.city)}<br><strong>Payment:</strong> ${escapeHtml(paymentLabel(order))}`) +
     p(escapeHtml(paymentNote)) +
+    (transferContent?.html ?? '') +
     (online && !paid ? button(returnUrl(order), 'Complete your payment') : '') +
     p('We will contact you on the phone number you gave us to confirm delivery.');
 
@@ -108,6 +141,7 @@ export function orderReceivedEmail(order: Order): EmailContent {
     `Delivery to: ${order.address.details}, ${order.address.city}`,
     `Payment: ${paymentLabel(order)}`,
     paymentNote,
+    transferContent?.text ?? '',
     online && !paid ? `Complete your payment: ${returnUrl(order)}` : '',
   ]
     .filter((line, index, all) => line !== '' || all[index - 1] !== '')

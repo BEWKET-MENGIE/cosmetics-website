@@ -54,6 +54,7 @@ export const OrderList: React.FC<OrderListProps> = ({ orders }) => {
       {orders.map((order) => {
         const itemCount = order.items.reduce((sum, item) => sum + item.quantity, 0);
         const payment = PAYMENT_METHODS.find((p) => p.value === order.paymentMethod);
+        const paymentLabel = order.paymentMethodLabel ?? payment?.label ?? order.paymentMethod;
 
         return (
           <li key={order.id}>
@@ -126,7 +127,7 @@ export const OrderList: React.FC<OrderListProps> = ({ orders }) => {
                   <div>
                     <dt className="font-semibold text-slate-500">Payment</dt>
                     <dd className="text-slate-900">
-                      {payment?.label ?? order.paymentMethod}
+                      {paymentLabel}
                       {order.paymentStatus ? ` (${order.paymentStatus})` : ''}
                     </dd>
                   </div>

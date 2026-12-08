@@ -57,22 +57,27 @@ export const orderSchema = z.object({
     .min(1, 'Your bag is empty.')
     .max(30, 'Too many different items in one order.'),
 }).superRefine((data, ctx) => {
-  if (data.paymentMethod === 'chapa') {
+  if (data.paymentMethod === 'chapa' || data.paymentMethod === 'transfer') {
     if (!data.customer.email) {
       ctx.addIssue({
         code: 'custom',
-        message: 'Email is required to pay online.',
+        message:
+          data.paymentMethod === 'chapa'
+            ? 'Email is required to pay online.'
+            : 'Email is required to receive payment details.',
         path: ['customer', 'email'],
       });
     }
-    if (!data.onlinePaymentMethod) {
+    if (data.paymentMethod === 'chapa' && !data.onlinePaymentMethod) {
       ctx.addIssue({
         code: 'custom',
         message: 'Choose how you want to pay online.',
         path: ['onlinePaymentMethod'],
       });
     }
-  } else if (data.onlinePaymentMethod) {
+  }
+
+  if (data.paymentMethod !== 'chapa' && data.onlinePaymentMethod) {
     ctx.addIssue({
       code: 'custom',
       message: 'Online payment choices are only available for Chapa.',
@@ -86,13 +91,6 @@ export const orderSchema = z.object({
         code: 'custom',
         message: 'Choose a payment method.',
         path: ['paymentOptionId'],
-      });
-    }
-    if (!data.paymentReference) {
-      ctx.addIssue({
-        code: 'custom',
-        message: 'Enter the transaction reference.',
-        path: ['paymentReference'],
       });
     }
   } else if (data.paymentOptionId || data.paymentReference) {
