@@ -17,13 +17,13 @@ const SHOP_MENU = [
 ];
 
 const LINK_BASE =
-  'text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400';
+  'text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300';
 
 const ICON_BUTTON =
-  'relative flex cursor-pointer items-center gap-2 rounded-full p-2 text-sm text-[#18352B] transition-colors hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-700';
+  'relative flex cursor-pointer items-center gap-2 rounded-full p-2 text-sm text-slate-100 transition-colors hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-emerald-300';
 
 const COUNT_BADGE =
-  'absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-700 px-1 text-[10px] font-bold text-white';
+  'absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-400 px-1 text-[10px] font-bold text-emerald-950';
 
 interface NavLinkItemProps {
   href: string;
@@ -35,7 +35,7 @@ const NavLinkItem: React.FC<NavLinkItemProps> = ({ href, active, children }) => 
   <Link
     href={href}
     aria-current={active ? 'page' : undefined}
-    className={`${LINK_BASE} ${active ? 'text-emerald-700' : 'text-[#18352B] hover:text-emerald-700'}`}
+    className={`${LINK_BASE} ${active ? 'text-emerald-300' : 'text-slate-100 hover:text-emerald-300'}`}
   >
     {children}
   </Link>
@@ -126,7 +126,7 @@ export const Navbar: React.FC = () => {
 
   return (
     // Sticky only on large screens: the stacked 3-row layout is too tall to pin on phones
-    <header className="relative z-40 bg-[#F8F2E9]/95 text-[#18352B] shadow-sm shadow-[#10251D]/5 backdrop-blur-md lg:sticky lg:top-0">
+    <header className="relative z-40 bg-[#123B5D]/95 text-slate-100 shadow-sm shadow-[#0F2B43]/10 backdrop-blur-md lg:sticky lg:top-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center lg:h-20 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-8">
           {/* Row 1: brand */}
@@ -134,8 +134,8 @@ export const Navbar: React.FC = () => {
             <Link href="/" className="group flex items-center gap-3">
               <BrandMark className="h-11 w-11 transition-transform group-hover:scale-105" />
               <span className="flex flex-col leading-tight">
-                <span className="text-lg font-semibold text-emerald-800">{SITE.name}</span>
-                <span className="text-xs uppercase tracking-wide text-[#647067]">
+                <span className="text-lg font-semibold text-white">{SITE.name}</span>
+                <span className="text-xs uppercase tracking-wide text-slate-300">
                   {SITE.tagline}
                 </span>
               </span>
@@ -173,7 +173,7 @@ export const Navbar: React.FC = () => {
                 aria-controls="shop-menu"
                 aria-haspopup="menu"
                 aria-label="Toggle shop menu"
-                className="cursor-pointer rounded p-1 text-[#647067] transition-colors hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-700"
+                className="cursor-pointer rounded p-1 text-slate-300 transition-colors hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-emerald-300"
               >
                 <ChevronDown
                   size={14}
@@ -185,7 +185,7 @@ export const Navbar: React.FC = () => {
               {isShopOpen && (
                 <ul
                   id="shop-menu"
-                  className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 rounded-2xl border border-emerald-900/10 bg-[#FFFCF5] p-2 text-[#18352B] shadow-xl shadow-[#10251D]/10"
+                  className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 rounded-2xl border border-white/10 bg-[#0F3450] p-2 text-slate-100 shadow-xl shadow-[#0F2B43]/20"
                 >
                   {SHOP_MENU.map((item) => (
                     <li key={item.href}>
@@ -193,12 +193,12 @@ export const Navbar: React.FC = () => {
                         href={item.href}
                         onClick={() => setIsShopOpen(false)}
                         aria-current={isActive(item.href) ? 'page' : undefined}
-                        className={`block rounded-xl px-4 py-3 transition-colors hover:bg-emerald-700/5 hover:text-emerald-700 ${
-                          isActive(item.href) ? 'text-emerald-700' : 'text-[#18352B]'
+                        className={`block rounded-xl px-4 py-3 transition-colors hover:bg-emerald-400/10 hover:text-emerald-300 ${
+                          isActive(item.href) ? 'text-emerald-300' : 'text-slate-100'
                         }`}
                       >
                         <span className="block text-sm font-semibold">{item.label}</span>
-                        <span className="mt-0.5 block text-xs text-[#647067]">{item.description}</span>
+                        <span className="mt-0.5 block text-xs text-slate-300">{item.description}</span>
                       </Link>
                     </li>
                   ))}
@@ -279,7 +279,7 @@ export const Navbar: React.FC = () => {
             onSubmit={handleSearch}
             className="flex items-center gap-3 py-3"
           >
-            <Search size={18} className="shrink-0 text-[#647067]" aria-hidden="true" />
+            <Search size={18} className="shrink-0 text-slate-300" aria-hidden="true" />
             <input
               ref={searchInputRef}
               type="search"
@@ -287,7 +287,7 @@ export const Navbar: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search products..."
               aria-label="Search products"
-              className="min-w-0 flex-1 bg-transparent text-sm text-[#18352B] placeholder:text-[#647067] focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
             />
             <button
               type="button"
@@ -296,7 +296,7 @@ export const Navbar: React.FC = () => {
                 searchButtonRef.current?.focus();
               }}
               aria-label="Close search"
-              className="cursor-pointer p-1 text-[#647067] transition-colors hover:text-emerald-700"
+              className="cursor-pointer p-1 text-slate-300 transition-colors hover:text-emerald-300"
             >
               <X size={18} aria-hidden="true" />
             </button>

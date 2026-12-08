@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <WishlistProvider>
               {/* The Navbar reads the current path, so it sits in Suspense. The fallback matches its look. */}
               <Suspense
-                fallback={<div aria-hidden="true" className="h-20 bg-[#F8F2E9]" />}
+                fallback={<div aria-hidden="true" className="h-20 bg-[#123B5D]" />}
               >
                 <Navbar />
               </Suspense>
