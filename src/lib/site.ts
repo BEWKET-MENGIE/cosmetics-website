@@ -36,8 +36,8 @@ export const SITE: SiteConfig = {
     'Elevating natural beauty through organic, eco-friendly luxury skincare and cosmetics.',
   contact: {
     email: 'mengiebewket@gmail.com',
-    phone: '0911 000 000',
-    phoneHref: 'tel:+251911000000',
+    phone: '0918 410 399',
+    phoneHref: 'tel:+251918410399',
     address: 'Addis Ababa, Ethiopia',
   },
   // Where customers send payments for manual transfer orders.

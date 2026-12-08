@@ -1,11 +1,12 @@
 // src/components/common/WhatsAppButton.tsx
 "use client";
 import React from "react";
+import { SITE } from "@/lib/site";
 
 export function WhatsAppButton() {
-  const phoneNumber = "251918410399";
+  const phoneNumber = SITE.contact.phoneHref.replace(/\D/g, "");
   const message = encodeURIComponent(
-    "Hello LUMIÈRE! I would like to know more about your cosmetics products.",
+    `Hello ${SITE.name}! I would like to know more about your cosmetics products.`,
   );
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 
