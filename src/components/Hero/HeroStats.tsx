@@ -239,34 +239,7 @@ export function HeroStats() {
 
           </div>
 
-          {/* Bottom Brand Message */}
-          <div className="relative mt-8 flex flex-col items-center justify-center gap-3 border-t border-white/10 pt-7 text-center sm:flex-row sm:gap-4">
-
-            <div className="flex items-center gap-2 text-rose-300">
-              <Heart
-                size={16}
-                fill="currentColor"
-                aria-hidden="true"
-              />
-
-              <span className="text-xs font-semibold uppercase tracking-wider">
-                Made with care
-              </span>
-            </div>
-
-            <span className="hidden h-1 w-1 rounded-full bg-white/30 sm:block" />
-
-            <p className="text-xs text-white/60">
-              Pure botanicals. Timeless beauty. Natural radiance.
-            </p>
-
-            <ArrowUpRight
-              size={16}
-              className="hidden text-rose-300 sm:block"
-              aria-hidden="true"
-            />
-
-          </div>
+     
 
         </div>
       </div>
