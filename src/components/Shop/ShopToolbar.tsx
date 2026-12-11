@@ -19,14 +19,14 @@ interface ShopToolbarProps {
 }
 
 const chipClass = (active: boolean) =>
-  `flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 ${
+  `flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 ${
     active
-      ? 'bg-rose-500 text-white shadow-md shadow-rose-200'
+      ? 'bg-rose-500 text-white shadow-sm shadow-rose-200'
       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
   }`;
 
 const badgeClass = (active: boolean) =>
-  `rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+  `rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
     active ? 'bg-white/25 text-white' : 'bg-white text-slate-500'
   }`;
 
@@ -41,19 +41,19 @@ export const ShopToolbar: React.FC<ShopToolbarProps> = ({
   total,
 }) => {
   return (
-    <div className="mb-6 flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6 lg:flex-row">
+    <div className="mb-4 flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs sm:px-4 lg:flex-row">
       {/* Search */}
       <form
         role="search"
         onSubmit={(e) => e.preventDefault()}
-        className="relative w-full lg:w-96"
+        className="relative w-full lg:w-72 xl:w-80"
       >
         <label htmlFor="shop-search" className="sr-only">
           Search products
         </label>
         <Search
-          size={18}
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+          size={16}
+          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
           aria-hidden="true"
         />
         <input
@@ -62,16 +62,16 @@ export const ShopToolbar: React.FC<ShopToolbarProps> = ({
           placeholder="Search products..."
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-11 pr-10 text-sm focus:outline-2 focus:outline-rose-500 [&::-webkit-search-cancel-button]:hidden"
+          className="w-full rounded-lg border border-slate-200 bg-slate-50/60 py-2 pl-9 pr-8 text-xs sm:text-sm focus:outline-2 focus:outline-rose-500 [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
             type="button"
             onClick={() => onQueryChange('')}
             aria-label="Clear search"
-            className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-slate-400 transition-colors hover:text-slate-700"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-slate-400 transition-colors hover:text-slate-700"
           >
-            <X size={16} aria-hidden="true" />
+            <X size={14} aria-hidden="true" />
           </button>
         )}
       </form>
@@ -80,7 +80,7 @@ export const ShopToolbar: React.FC<ShopToolbarProps> = ({
       <div
         role="group"
         aria-label="Filter by category"
-        className="flex w-full items-center gap-2 overflow-x-auto pb-2 [scrollbar-width:none] lg:w-auto lg:pb-0 [&::-webkit-scrollbar]:hidden"
+        className="flex w-full items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] lg:w-auto lg:pb-0 [&::-webkit-scrollbar]:hidden"
       >
         <button
           type="button"
@@ -110,7 +110,7 @@ export const ShopToolbar: React.FC<ShopToolbarProps> = ({
 
       {/* Sort */}
       <div className="flex w-full items-center justify-end gap-2 lg:w-auto">
-        <SlidersHorizontal size={16} className="shrink-0 text-slate-500" aria-hidden="true" />
+        <SlidersHorizontal size={15} className="shrink-0 text-slate-500" aria-hidden="true" />
         <label htmlFor="shop-sort" className="sr-only">
           Sort products
         </label>
@@ -120,7 +120,7 @@ export const ShopToolbar: React.FC<ShopToolbarProps> = ({
           onChange={(e) => {
             if (isSortKey(e.target.value)) onSortChange(e.target.value);
           }}
-          className="cursor-pointer rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-xs font-semibold text-slate-700 focus:outline-2 focus:outline-rose-500"
+          className="cursor-pointer rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-2 focus:outline-rose-500"
         >
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
