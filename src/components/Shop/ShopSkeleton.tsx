@@ -5,10 +5,10 @@ import React from 'react';
 export const ShopSkeleton: React.FC = () => {
   return (
     <div aria-busy="true" aria-label="Loading products" className="animate-pulse">
-      <div className="mb-6 h-24 rounded-2xl bg-slate-200/70" />
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-4 h-14 rounded-xl bg-slate-200/70" />
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} className="h-96 rounded-2xl bg-slate-200/70" />
+          <div key={i} className="h-80 rounded-2xl bg-slate-200/70" />
         ))}
       </div>
     </div>
