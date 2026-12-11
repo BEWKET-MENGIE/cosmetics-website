@@ -5,8 +5,7 @@ import { AdminHeading, StatCard, StatusBadge, TABLE_WRAP, TD, TH } from '@/compo
 import { db } from '@/lib/db';
 import { formatDate } from '@/lib/date';
 import { formatETB } from '@/lib/format';
-
-const LOW_STOCK_LIMIT = 5;
+import { LOW_STOCK_LIMIT } from '@/lib/constants';
 
 export default async function AdminDashboardPage() {
   await connection(); // we use the current time below, so this page is rendered per request
@@ -18,7 +17,7 @@ export default async function AdminDashboardPage() {
     db.order.count({ where: { status: { in: ['pending', 'paid'] } } }),
     db.order.count({ where: { createdAt: { gte: startOfToday } } }),
     db.order.aggregate({ _sum: { total: true }, where: { paymentStatus: 'paid' } }),
-    
+
     db.product.findMany({
       where: { isActive: true, stock: { lte: LOW_STOCK_LIMIT } },
       orderBy: { stock: 'asc' },
