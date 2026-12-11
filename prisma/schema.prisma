@@ -222,3 +222,16 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+model AdminNotification {
+  id        String    @id @default(cuid())
+  /// message | order | payment | review | subscriber | low_stock
+  type      String
+  title     String
+  body      String
+  /// Where clicking it goes, e.g. /admin/messages
+  href      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([readAt, createdAt])
+}

@@ -23,6 +23,7 @@ const slugify = (text: string) =>
     .replace(/^-+|-+$/g, '');
 
 const daysAgo = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+const hoursAgo = (hours: number) => new Date(Date.now() - hours * 60 * 60 * 1000);
 
 // ---------------------------------------------------------------- products
 interface SeedProduct {
@@ -341,6 +342,7 @@ async function main() {
   }
 
   console.log('Clearing old data...');
+  await prisma.adminNotification.deleteMany();
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
   await prisma.product.deleteMany();
@@ -465,6 +467,18 @@ async function main() {
       },
     });
   }
+
+  console.log('Creating notifications...');
+  await prisma.adminNotification.createMany({
+    data: [
+      { type: 'message', title: 'New message from Dawit Kebede', body: 'Partnership', href: '/admin/messages?status=new', createdAt: hoursAgo(1) },
+      { type: 'review', title: 'A review is waiting for approval', body: 'Betty Worku gave 5 out of 5 stars', href: '/admin/testimonials', createdAt: hoursAgo(3) },
+      { type: 'order', title: 'New order LUM-1003', body: 'Selam Bekele · 3,150 ETB · Pay online (Telebirr, CBE Birr, card)', href: '/admin/orders/LUM-1003', createdAt: hoursAgo(26) },
+      { type: 'low_stock', title: 'Rosehip Seed Face Oil is running low', body: 'Only 4 left.', href: '/admin/products', createdAt: hoursAgo(30), readAt: hoursAgo(28) },
+      { type: 'payment', title: 'Payment received for LUM-1002', body: '8,200 ETB from Meron Alemu', href: '/admin/orders/LUM-1002', createdAt: hoursAgo(120), readAt: hoursAgo(119) },
+      { type: 'subscriber', title: 'New newsletter subscriber', body: 'lidya@example.com', href: '/admin/subscribers', createdAt: hoursAgo(200), readAt: hoursAgo(190) },
+    ],
+  });
 
   console.log('Done.');
 }

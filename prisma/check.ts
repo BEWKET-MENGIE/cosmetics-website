@@ -1,8 +1,13 @@
 import 'dotenv/config';
-import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client';
 
-const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL ?? 'file:./dev.db' });
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error('DATABASE_URL must be set before running the database check script.');
+}
+
+const adapter = new PrismaPg({ connectionString, max: 1 });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
@@ -16,6 +21,7 @@ async function main() {
     OrderItem: await prisma.orderItem.count(),
     Subscriber: await prisma.subscriber.count(),
     ContactMessage: await prisma.contactMessage.count(),
+    AdminNotification: await prisma.adminNotification.count(),
   });
 
   console.log('\nProducts per category');
