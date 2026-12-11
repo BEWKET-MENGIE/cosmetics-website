@@ -16,7 +16,7 @@ interface ProductDetailProps {
 }
 
 const SUMMARY_CLASS =
-  'flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-slate-900 transition-colors hover:text-rose-600 [&::-webkit-details-marker]:hidden';
+  'flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-slate-900 transition-colors hover:text-rose-600 [&::-webkit-details-marker]:hidden';
 
 export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
   const { addToCart } = useCart();
@@ -37,71 +37,86 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-      {/* Image */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100 shadow-sm">
-        <div className="aspect-square">
-          <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
+    <div className="grid items-start gap-7 lg:grid-cols-12 lg:gap-10">
+      {/* Compact Image Frame */}
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm lg:col-span-5">
+        <div className="aspect-[4/3] sm:aspect-square lg:max-h-[450px] lg:w-full">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+          />
         </div>
-        <div className="absolute left-4 top-4 flex flex-col gap-1.5">
-          {product.isBestSeller && (
-            <span className="rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white shadow">
-              Best Seller
-            </span>
-          )}
-          {product.isNew && (
-            <span className="rounded-full bg-rose-500 px-3 py-1 text-xs font-bold text-white shadow">New</span>
-          )}
-        </div>
+        {(product.isBestSeller || product.isNew) && (
+          <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+            {product.isBestSeller && (
+              <span className="rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
+                Best Seller
+              </span>
+            )}
+            {product.isNew && (
+              <span className="rounded-full bg-rose-500 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
+                New
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Info */}
-      <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-rose-600">{product.category}</p>
-        <h1 className="mt-2 font-serif text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
+      {/* Product Info */}
+      <div className="lg:col-span-7">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-rose-600">
+            {product.category}
+          </p>
+          <div className="flex items-center gap-1.5 text-xs sm:text-sm">
+            <Star size={15} className="fill-amber-400 text-amber-400" aria-hidden="true" />
+            <span className="font-semibold text-slate-800">{product.rating.toFixed(1)}</span>
+            <span className="text-slate-500">({product.reviewsCount} reviews)</span>
+          </div>
+        </div>
+
+        <h1 className="mt-1.5 font-serif text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">
           {product.name}
         </h1>
 
-        <div className="mt-4 flex items-center gap-2 text-sm">
-          <Star size={18} className="fill-amber-400 text-amber-400" aria-hidden="true" />
-          <span className="font-semibold text-slate-800">{product.rating.toFixed(1)}</span>
-          <span className="text-slate-500">({product.reviewsCount} reviews)</span>
-        </div>
+        <p className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          {formatETB(product.price)}
+        </p>
 
-        <p className="mt-6 text-3xl font-extrabold text-slate-900">{formatETB(product.price)}</p>
-        <p className="mt-5 leading-7 text-slate-600">{product.description}</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{product.description}</p>
 
-        {/* Quantity + actions */}
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        {/* Quantity + Primary Actions */}
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
           <div className="flex items-center rounded-full border border-slate-200 bg-white">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={quantity <= 1}
               aria-label="Decrease quantity"
-              className="cursor-pointer rounded-l-full p-3.5 text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+              className="cursor-pointer rounded-l-full p-2.5 text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Minus size={16} aria-hidden="true" />
+              <Minus size={15} aria-hidden="true" />
             </button>
-            <span className="min-w-12 text-center font-bold" aria-live="polite">
+            <span className="min-w-9 text-center text-sm font-bold" aria-live="polite">
               {quantity}
             </span>
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.min(99, q + 1))}
               aria-label="Increase quantity"
-              className="cursor-pointer rounded-r-full p-3.5 text-slate-600 transition-colors hover:bg-slate-100"
+              className="cursor-pointer rounded-r-full p-2.5 text-slate-600 transition-colors hover:bg-slate-100"
             >
-              <Plus size={16} aria-hidden="true" />
+              <Plus size={15} aria-hidden="true" />
             </button>
           </div>
 
           <button
             type="button"
             onClick={handleAdd}
-            className="flex min-w-48 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-rose-500 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-rose-200 transition-colors hover:bg-rose-600"
+            className="flex min-w-44 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-rose-500 px-6 py-3 text-sm font-bold text-white shadow-md shadow-rose-200/70 transition-colors hover:bg-rose-600 sm:flex-initial"
           >
-            {added ? <Check size={18} aria-hidden="true" /> : <ShoppingBag size={18} aria-hidden="true" />}
+            {added ? <Check size={17} aria-hidden="true" /> : <ShoppingBag size={17} aria-hidden="true" />}
             {added ? 'Added to bag' : 'Add to Bag'}
           </button>
 
@@ -110,41 +125,41 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             onClick={() => toggle(product.id)}
             aria-pressed={liked}
             aria-label={liked ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="cursor-pointer rounded-full border border-slate-200 bg-white p-4 text-slate-600 transition-colors hover:text-rose-500"
+            className="cursor-pointer rounded-full border border-slate-200 bg-white p-3 text-slate-600 transition-colors hover:border-rose-200 hover:text-rose-500"
           >
-            <Heart size={20} className={liked ? 'fill-rose-500 text-rose-500' : ''} />
+            <Heart size={18} className={liked ? 'fill-rose-500 text-rose-500' : ''} />
           </button>
         </div>
 
-        {/* Perks */}
-        <ul className="mt-8 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
-          <li className="flex items-center gap-3 rounded-2xl bg-rose-50 p-4">
-            <Truck size={20} className="shrink-0 text-rose-600" aria-hidden="true" />
-            Free shipping over {formatETB(FREE_SHIPPING_THRESHOLD)}
+        {/* Compact Perks */}
+        <ul className="mt-5 grid gap-2 text-xs font-medium text-slate-700 sm:grid-cols-2">
+          <li className="flex items-center gap-2.5 rounded-xl bg-rose-50/90 px-3.5 py-2.5">
+            <Truck size={16} className="shrink-0 text-rose-600" aria-hidden="true" />
+            <span>Free shipping over {formatETB(FREE_SHIPPING_THRESHOLD)}</span>
           </li>
-          <li className="flex items-center gap-3 rounded-2xl bg-rose-50 p-4">
-            <RotateCcw size={20} className="shrink-0 text-rose-600" aria-hidden="true" />
-            30-day returns
+          <li className="flex items-center gap-2.5 rounded-xl bg-rose-50/90 px-3.5 py-2.5">
+            <RotateCcw size={16} className="shrink-0 text-rose-600" aria-hidden="true" />
+            <span>30-day returns</span>
           </li>
         </ul>
 
-        {/* Details */}
-        <div className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+        {/* Accordions */}
+        <div className="mt-5 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
           <details className="group" name="product-info">
             <summary className={SUMMARY_CLASS}>
               How to use
-              <Plus size={16} aria-hidden="true" className="transition-transform group-open:rotate-45" />
+              <Plus size={15} aria-hidden="true" className="transition-transform group-open:rotate-45" />
             </summary>
-            <div className="px-4 pb-4">
+            <div className="px-4 pb-3">
               <ProductUsageGuide products={[{ name: product.name, category: product.category }]} compact />
             </div>
           </details>
           <details className="group" name="product-info">
             <summary className={SUMMARY_CLASS}>
               Shipping &amp; delivery
-              <Plus size={16} aria-hidden="true" className="transition-transform group-open:rotate-45" />
+              <Plus size={15} aria-hidden="true" className="transition-transform group-open:rotate-45" />
             </summary>
-            <p className="px-5 pb-4 text-sm leading-6 text-slate-600">
+            <p className="px-4 pb-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
               Orders ship within 1 to 2 business days and usually arrive in 2 to 5 business days.{' '}
               <Link href="/legal/shipping" className="font-semibold text-rose-600 hover:underline">
                 Shipping policy
@@ -154,9 +169,9 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
           <details className="group" name="product-info">
             <summary className={SUMMARY_CLASS}>
               Returns
-              <Plus size={16} aria-hidden="true" className="transition-transform group-open:rotate-45" />
+              <Plus size={15} aria-hidden="true" className="transition-transform group-open:rotate-45" />
             </summary>
-            <p className="px-5 pb-4 text-sm leading-6 text-slate-600">
+            <p className="px-4 pb-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
               Not happy? Return it within 30 days of delivery for a refund or exchange.{' '}
               <Link href="/legal/returns" className="font-semibold text-rose-600 hover:underline">
                 Returns policy
@@ -166,9 +181,9 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
           <details className="group" name="product-info">
             <summary className={SUMMARY_CLASS}>
               Skin sensitivity
-              <Plus size={16} aria-hidden="true" className="transition-transform group-open:rotate-45" />
+              <Plus size={15} aria-hidden="true" className="transition-transform group-open:rotate-45" />
             </summary>
-            <p className="px-5 pb-4 text-sm leading-6 text-slate-600">
+            <p className="px-4 pb-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
               Everyone&apos;s skin is different. Patch test on your inner arm before first use and stop if
               you notice redness or itching.
             </p>
