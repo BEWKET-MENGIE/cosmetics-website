@@ -3,6 +3,8 @@ import { z } from 'zod';
 import { db } from '@/lib/db';
 import { fieldErrors, getClientIp, json, readJson } from '@/server/http';
 import { rateLimit } from '@/server/rateLimit';
+import { alertNewReview } from '@/server/adminAlerts';
+import { runInBackground } from '@/server/background';
 
 const schema = z.object({
   name: z.string().trim().min(2, 'Please enter your name.').max(80, 'This is too long.'),
@@ -43,6 +45,9 @@ export async function POST(request: Request) {
         isPublished: false,
       },
     });
+
+    runInBackground(() => alertNewReview({ name: parsed.data.name, rating: parsed.data.rating }));
+
     return json({ ok: true }, 201);
   } catch (error) {
     console.error('Review failed', error);

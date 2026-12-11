@@ -1,6 +1,8 @@
 // app/api/newsletter/route.ts
 import { notifyWelcome } from '@/server/email/notify';
 import { sendInBackground } from '@/server/email/send';
+import { alertNewSubscriber } from '@/server/adminAlerts';
+import { runInBackground } from '@/server/background';
 import { db } from '@/lib/db';
 import { fieldErrors, getClientIp, json, readJson } from '@/server/http';
 import { rateLimit } from '@/server/rateLimit';
@@ -29,7 +31,7 @@ export async function POST(request: Request) {
   try {
     const existing = await db.subscriber.findUnique({ where: { email } });
     if (existing?.isActive) return json({ ok: true, alreadySubscribed: true });
-    
+
     await db.subscriber.upsert({
       where: { email },
       update: { isActive: true },
@@ -38,7 +40,8 @@ export async function POST(request: Request) {
 
     // New (or returning) subscriber: send the welcome email with the unsubscribe link
     sendInBackground(() => notifyWelcome(email));
-    
+    runInBackground(() => alertNewSubscriber(email));
+
     return json({ ok: true }, 201);
   } catch (error) {
     console.error('Newsletter failed', error);

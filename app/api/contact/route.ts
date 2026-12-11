@@ -1,6 +1,8 @@
 // app/api/contact/route.ts
 import { notifyContact } from '@/server/email/notify';
 import { sendInBackground } from '@/server/email/send';
+import { alertNewMessage } from '@/server/adminAlerts';
+import { runInBackground } from '@/server/background';
 import { db } from '@/lib/db';
 import { fieldErrors, getClientIp, json, readJson } from '@/server/http';
 import { rateLimit } from '@/server/rateLimit';
@@ -23,7 +25,7 @@ export async function POST(request: Request) {
       400,
     );
   }
-
+    runInBackground(() => alertNewMessage({ name, subject }));
   // Honeypot filled in: pretend it worked, save nothing
   if (parsed.data.website) return json({ ok: true });
 

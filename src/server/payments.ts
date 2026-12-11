@@ -1,4 +1,6 @@
 // src/server/payments.ts
+import { alertPaymentReceived } from '@/server/adminAlerts';
+import { runInBackground } from '@/server/background';
 import { notifyPaymentReceived } from '@/server/email/notify';
 import { sendInBackground } from '@/server/email/send';
 import { toClientOrder } from '@/server/orders';
@@ -78,6 +80,7 @@ export async function confirmPayment(number: string): Promise<PaymentState> {
       if (full) {
         const clientOrder = toClientOrder(full);
         sendInBackground(() => notifyPaymentReceived(clientOrder));
+        runInBackground(() => alertPaymentReceived(clientOrder));
       }
     }
     return 'paid';
