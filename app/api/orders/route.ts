@@ -1,6 +1,9 @@
 // app/api/orders/route.ts
 import { notifyOrderPlaced } from '@/server/email/notify';
 import { sendInBackground } from '@/server/email/send';
+import { LOW_STOCK_LIMIT } from '@/lib/constants';
+import { alertLowStock, alertNewOrder } from '@/server/adminAlerts';
+import { runInBackground } from '@/server/background';
 import { db } from '@/lib/db';
 import { calcShipping, createOrderId } from '@/lib/orders';
 import { auth } from '@/lib/auth';
@@ -174,6 +177,17 @@ export async function POST(request: Request) {
 
     const clientOrder = toClientOrder(created);
     sendInBackground(() => notifyOrderPlaced(clientOrder));
+
+    // Tell the admin: a new order, plus any product that has just run low or sold out
+    const justRanLow = lines
+      .filter((line) => line.stock > LOW_STOCK_LIMIT && line.stock - line.quantity <= LOW_STOCK_LIMIT)
+      .map((line) => ({ id: line.productId, name: line.name, left: line.stock - line.quantity }));
+
+    runInBackground(async () => {
+      await alertNewOrder(clientOrder);
+      for (const item of justRanLow) await alertLowStock(item);
+    });
+
     return json({ order: clientOrder, checkoutUrl, paymentError }, 201);
   } catch (error) {
     if (error instanceof StockError) {
