@@ -13,6 +13,7 @@ const ITEMS = [
   { href: '/admin/testimonials', label: 'Testimonials' },
   { href: '/admin/messages', label: 'Messages' },
   { href: '/admin/subscribers', label: 'Subscribers' },
+  { href: '/admin/notifications', label: 'Notifications' },
 ];
 
 export const AdminNav: React.FC = () => {

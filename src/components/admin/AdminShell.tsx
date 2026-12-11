@@ -1,6 +1,7 @@
 // src/components/admin/AdminShell.tsx
 import React from 'react';
 import { AdminNav } from './AdminNav';
+import { NotificationBell } from './NotificationBell';
 
 interface AdminShellProps {
   name: string;
@@ -19,7 +20,10 @@ export const AdminShell: React.FC<AdminShellProps> = ({ name, email, children })
               {name} · {email}
             </p>
           </div>
-          <AdminNav />
+          <div className="flex flex-wrap items-center gap-3">
+            <AdminNav />
+            <NotificationBell />
+          </div>
         </div>
       </div>
       <div className="mx-auto min-h-[60vh] max-w-7xl px-4 py-8 sm:px-6 lg:px-8">{children}</div>
