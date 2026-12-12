@@ -4,6 +4,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { NavbarNotifications } from '@/components/admin/NavbarNotifications';
 import { ChevronDown, Heart, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
@@ -268,6 +269,8 @@ export const Navbar: React.FC = () => {
                 </span>
               )}
             </button>
+
+            <NavbarNotifications />
           </div>
         </div>
 
