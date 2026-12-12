@@ -2,6 +2,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { Bell, BellRing, CheckCheck, X } from 'lucide-react';
 import { patchJson } from '@/lib/api';
@@ -13,6 +14,19 @@ import { iconFor } from './notificationIcons';
 const POLL_MS = 30_000;
 const TOAST_MS = 7_000;
 
+type Variant = 'light' | 'dark';
+
+const BUTTON_STYLES: Record<Variant, string> = {
+  light:
+    'h-10 w-10 border border-slate-200 bg-white text-slate-700 hover:border-rose-300 hover:text-rose-600 focus-visible:outline-rose-500',
+  dark: 'h-9 w-9 border border-transparent text-neutral-100 hover:text-emerald-400 focus-visible:outline-emerald-400',
+};
+
+const BADGE_STYLES: Record<Variant, string> = {
+  light: '-right-1 -top-1 h-5 min-w-5 bg-rose-500 text-white',
+  dark: '-right-0.5 -top-0.5 h-4 min-w-4 bg-emerald-500 text-neutral-950',
+};
+
 interface Toast {
   title: string;
   body: string;
@@ -21,7 +35,12 @@ interface Toast {
 
 type Permission = NotificationPermission | 'unsupported';
 
-export const NotificationBell: React.FC = () => {
+interface NotificationBellProps {
+  /** "light" for the admin header, "dark" for the shop's navigation bar */
+  variant?: Variant;
+}
+
+export const NotificationBell: React.FC<NotificationBellProps> = ({ variant = 'light' }) => {
   const [items, setItems] = useState<NotificationItem[]>([]);
   const [unread, setUnread] = useState(0);
   const [open, setOpen] = useState(false);
@@ -148,13 +167,13 @@ export const NotificationBell: React.FC = () => {
         aria-expanded={open}
         aria-controls="notification-panel"
         aria-label={`Notifications, ${unread} unread`}
-        className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:border-rose-300 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500"
+        className={`relative flex cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${BUTTON_STYLES[variant]}`}
       >
         <Icon size={18} aria-hidden="true" />
         {unread > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white"
+            className={`absolute flex items-center justify-center rounded-full px-1 text-[10px] font-bold ${BADGE_STYLES[variant]}`}
           >
             {unread > 99 ? '99+' : unread}
           </span>
@@ -164,7 +183,7 @@ export const NotificationBell: React.FC = () => {
       {open && (
         <div
           id="notification-panel"
-          className="absolute right-0 top-full z-50 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+          className="absolute right-0 top-full z-50 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-2xl"
         >
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
             <p className="font-serif text-lg font-bold text-slate-900">Notifications</p>
@@ -266,35 +285,38 @@ export const NotificationBell: React.FC = () => {
         {toast ? `New notification: ${toast.title}` : ''}
       </p>
 
-      {/* Corner pop-up */}
-      {toast && (
-        <div className="fixed bottom-4 right-4 z-[80] w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-rose-200 bg-white p-4 shadow-2xl">
-          <div className="flex items-start gap-3">
-            <BellRing className="mt-0.5 shrink-0 text-rose-500" size={20} aria-hidden="true" />
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-slate-900">{toast.title}</p>
-              <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">{toast.body}</p>
-              {isAdminHref(toast.href) && (
-                <Link
-                  href={toast.href}
-                  onClick={() => setToast(null)}
-                  className="mt-2 inline-block text-xs font-semibold text-rose-600 hover:underline"
-                >
-                  Open
-                </Link>
-              )}
+      {/* Corner pop-up. Drawn on the page body: the navigation bar's blur would otherwise trap it inside the header.
+          Sits above the WhatsApp button. */}
+      {toast &&
+        createPortal(
+          <div className="fixed bottom-24 right-4 z-[80] w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-rose-200 bg-white p-4 shadow-2xl">
+            <div className="flex items-start gap-3">
+              <BellRing className="mt-0.5 shrink-0 text-rose-500" size={20} aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-slate-900">{toast.title}</p>
+                <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">{toast.body}</p>
+                {isAdminHref(toast.href) && (
+                  <Link
+                    href={toast.href}
+                    onClick={() => setToast(null)}
+                    className="mt-2 inline-block text-xs font-semibold text-rose-600 hover:underline"
+                  >
+                    Open
+                  </Link>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setToast(null)}
+                aria-label="Dismiss notification"
+                className="cursor-pointer rounded-full p-1 text-slate-400 transition-colors hover:text-slate-700"
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              aria-label="Dismiss notification"
-              className="cursor-pointer rounded-full p-1 text-slate-400 transition-colors hover:text-slate-700"
-            >
-              <X size={16} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };
