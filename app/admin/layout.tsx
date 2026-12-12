@@ -3,13 +3,14 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { AdminGate } from '@/components/admin/AdminGate';
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: 'Admin | LUMIÈRE',
   robots: { index: false, follow: false },
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  // Everything under /admin is dynamic (it reads who you are), so it lives inside this Suspense
   return (
     <Suspense
       fallback={
